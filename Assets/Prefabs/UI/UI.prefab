@@ -1318,6 +1318,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1260351177500449873}
+  - component: {fileID: 3568443627937745168}
+  - component: {fileID: 2602582912574935443}
   m_Layer: 5
   m_Name: TransportHistorianQuestMode
   m_TagString: Untagged
@@ -1344,8 +1346,46 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 1080, y: 594}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3568443627937745168
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1471201968626316146}
+  m_CullTransparentMesh: 1
+--- !u!114 &2602582912574935443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1471201968626316146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.74509805, g: 0, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1541685313769614447
 GameObject:
   m_ObjectHideFlags: 0
@@ -2414,7 +2454,6 @@ GameObject:
   m_Component:
   - component: {fileID: 927205496986896354}
   - component: {fileID: 1298188863617435008}
-  - component: {fileID: 5740108674874205933}
   - component: {fileID: 6380025615723269354}
   m_Layer: 5
   m_Name: Quiz
@@ -2442,7 +2481,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00019073486, y: -0.0009994507}
+  m_AnchoredPosition: {x: 0.00018310547, y: -0.0010070801}
   m_SizeDelta: {x: 980.0002, y: 494.0024}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1298188863617435008
@@ -2453,36 +2492,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2419369491479280856}
   m_CullTransparentMesh: 1
---- !u!114 &5740108674874205933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2419369491479280856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.74509805, g: 0, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &6380025615723269354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4300,8 +4309,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.00000453}
-  m_SizeDelta: {x: 100, y: 92.0209}
+  m_AnchoredPosition: {x: -0.0031738, y: 0.00012207}
+  m_SizeDelta: {x: 1325.2, y: 728.83}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4228933057814690779
 GameObject:
@@ -8323,7 +8332,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6494374721399729737}
   - component: {fileID: 6672712247389459077}
-  - component: {fileID: 2722585632957423395}
   - component: {fileID: 6842771483017924873}
   m_Layer: 5
   m_Name: QuizResult
@@ -8350,7 +8358,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.008514404, y: -0.0009803772}
+  m_AnchoredPosition: {x: -0.008544922, y: -0.0009765625}
   m_SizeDelta: {x: 1225.2, y: 628.84}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6672712247389459077
@@ -8361,36 +8369,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8270220554433197548}
   m_CullTransparentMesh: 1
---- !u!114 &2722585632957423395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8270220554433197548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.74509805, g: 0, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &6842771483017924873
 MonoBehaviour:
   m_ObjectHideFlags: 0
