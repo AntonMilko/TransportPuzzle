@@ -3,7 +3,7 @@ using Photon.Pun; // Required for PUN
 using UnityEngine.UI;
 using System; // Required for UI Images
 
-public class IndicatorSuccess : MonoBehaviourPunCallbacks
+public class IndicatorSuccessForGameplay : MonoBehaviourPunCallbacks
 {
     [Header("UI References")]
     [SerializeField]
@@ -164,7 +164,7 @@ public class IndicatorSuccess : MonoBehaviourPunCallbacks
 
     public override bool Equals(object obj)
     {
-        return obj is IndicatorSuccess success &&
+        return obj is IndicatorSuccessForGameplay success &&
                base.Equals(obj) &&
                successTime == success.successTime &&
                acceptableTime == success.acceptableTime &&

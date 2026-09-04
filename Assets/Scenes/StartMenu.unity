@@ -3068,7 +3068,7 @@ GameObject:
   - component: {fileID: 185800712}
   - component: {fileID: 185800711}
   m_Layer: 5
-  m_Name: Choose Level
+  m_Name: ChooseLevel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4911,7 +4911,6 @@ GameObject:
   - component: {fileID: 309146267}
   - component: {fileID: 309146266}
   - component: {fileID: 309146265}
-  - component: {fileID: 309146268}
   m_Layer: 5
   m_Name: Game
   m_TagString: Untagged
@@ -5045,19 +5044,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 309146263}
   m_CullTransparentMesh: 1
---- !u!114 &309146268
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 309146263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71637d010abff2a4a8e98b32ae7a9a54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameIsBegining
-  foldersSavePanel: {fileID: 155718758}
 --- !u!1 &315173061
 GameObject:
   m_ObjectHideFlags: 0
@@ -11947,7 +11933,7 @@ GameObject:
   - component: {fileID: 712845170}
   - component: {fileID: 712845169}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Question
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12375,7 +12361,7 @@ GameObject:
   - component: {fileID: 723220604}
   - component: {fileID: 723220603}
   m_Layer: 5
-  m_Name: List of teams
+  m_Name: ListOfTeams
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13552,7 +13538,7 @@ GameObject:
   - component: {fileID: 785871783}
   - component: {fileID: 785871782}
   m_Layer: 5
-  m_Name: Chose team
+  m_Name: ChoseTeam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15907,7 +15893,7 @@ GameObject:
   - component: {fileID: 894558194}
   - component: {fileID: 894558197}
   m_Layer: 5
-  m_Name: List of players
+  m_Name: ListOfPlayers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16435,7 +16421,7 @@ GameObject:
   - component: {fileID: 921091866}
   - component: {fileID: 921091865}
   m_Layer: 5
-  m_Name: Return To Team
+  m_Name: ReturnToTheTeam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17712,7 +17698,7 @@ GameObject:
   - component: {fileID: 1039626437}
   - component: {fileID: 1039626440}
   m_Layer: 5
-  m_Name: Team Name
+  m_Name: TeamName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22310,7 +22296,7 @@ GameObject:
   - component: {fileID: 1434303613}
   - component: {fileID: 1434303612}
   m_Layer: 0
-  m_Name: Panel
+  m_Name: FoldersSavePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23076,10 +23062,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 254173731}
   - {fileID: 309146264}
   - {fileID: 1652528619}
   - {fileID: 1754229864}
-  - {fileID: 254173731}
   m_Father: {fileID: 878039474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -23715,7 +23701,7 @@ GameObject:
   - component: {fileID: 1520332678}
   - component: {fileID: 1520332677}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: LevelPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23776,6 +23762,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af9d88f229a53d04c843d072c7596e07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idLevels: 0
   levels:
   - 
 --- !u!114 &1520332678
@@ -24285,7 +24272,7 @@ GameObject:
   - component: {fileID: 1566175097}
   - component: {fileID: 1566175100}
   m_Layer: 5
-  m_Name: Exit To Main Menu
+  m_Name: ExitToMainMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
