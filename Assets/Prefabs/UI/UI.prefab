@@ -3400,7 +3400,6 @@ GameObject:
   - component: {fileID: 3838288619220951907}
   - component: {fileID: 6282884350005674099}
   - component: {fileID: 2385188832713446944}
-  - component: {fileID: 8476056344598640137}
   m_Layer: 5
   m_Name: Star 3
   m_TagString: Untagged
@@ -3465,26 +3464,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8476056344598640137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3443213943214467953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5401f735018d7b4cba38ae95acbaaac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisappearingStars
-  starImages:
-  - {fileID: 927044617802978402}
-  - {fileID: 8556689690078702557}
-  - {fileID: 2385188832713446944}
-  endMenuPanel: {fileID: 2398793082068096425}
-  endMenuPanel2: {fileID: 2398793082068096425}
-  activeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  inactiveColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &3477456453585659818
 GameObject:
   m_ObjectHideFlags: 0
@@ -4572,7 +4551,6 @@ GameObject:
   - component: {fileID: 6674926711970864836}
   - component: {fileID: 6744345053063469840}
   - component: {fileID: 8556689690078702557}
-  - component: {fileID: 1023200043160904585}
   m_Layer: 5
   m_Name: Star 2
   m_TagString: Untagged
@@ -4637,25 +4615,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1023200043160904585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4653825108173954995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5401f735018d7b4cba38ae95acbaaac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisappearingStars
-  starImages:
-  - {fileID: 927044617802978402}
-  - {fileID: 8556689690078702557}
-  endMenuPanel: {fileID: 2398793082068096425}
-  endMenuPanel2: {fileID: 2398793082068096425}
-  activeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  inactiveColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &4769293256343403077
 GameObject:
   m_ObjectHideFlags: 0
@@ -5243,7 +5202,6 @@ GameObject:
   - component: {fileID: 8602275037672609126}
   - component: {fileID: 7174486754640889028}
   - component: {fileID: 314202717982356733}
-  - component: {fileID: 8364642672513302483}
   m_Layer: 5
   m_Name: Continue
   m_TagString: Untagged
@@ -5353,21 +5311,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &8364642672513302483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5214344454128562618}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2482a298d81a2c942baf87a8d60d2450, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Continue
-  gameUIPanel: {fileID: 4186943385938651600}
-  continueButton: {fileID: 5214344454128562618}
-  syncOverNetwork: 1
 --- !u!1 &5501529319630330756
 GameObject:
   m_ObjectHideFlags: 0
@@ -8799,7 +8742,6 @@ GameObject:
   - component: {fileID: 4030392463151302666}
   - component: {fileID: 6557672041545640298}
   - component: {fileID: 927044617802978402}
-  - component: {fileID: 6412277240219403169}
   m_Layer: 5
   m_Name: Star 1
   m_TagString: Untagged
@@ -8864,24 +8806,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6412277240219403169
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8547359353163043972}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5401f735018d7b4cba38ae95acbaaac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisappearingStars
-  starImages:
-  - {fileID: 927044617802978402}
-  endMenuPanel: {fileID: 2398793082068096425}
-  endMenuPanel2: {fileID: 2398793082068096425}
-  activeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  inactiveColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &8720577232626504564
 GameObject:
   m_ObjectHideFlags: 0
@@ -9031,7 +8955,6 @@ GameObject:
   - component: {fileID: 7952169373225482334}
   - component: {fileID: 1762821560829677632}
   - component: {fileID: 1725986770802601978}
-  - component: {fileID: 7388254206910690191}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -9140,22 +9063,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1762821560829677632}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
---- !u!114 &7388254206910690191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8810956573446253359}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76eea047912c1b640ac383d374ab88eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Settings
-  settingsMenuPanel: {fileID: 1222736393752773993}
-  settingsButton: {fileID: 8810956573446253359}
-  syncOverNetwork: 0
+      m_Calls:
+      - m_Target: {fileID: 8836798972289512255}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+      - m_Target: {fileID: 1222736393752773993}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 1
 --- !u!1 &8836798972289512255
 GameObject:
   m_ObjectHideFlags: 0

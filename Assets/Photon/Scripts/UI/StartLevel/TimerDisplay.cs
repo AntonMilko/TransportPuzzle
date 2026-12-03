@@ -1,151 +1,299 @@
+using Photon.Pun;
 using UnityEngine;
-using Photon.Pun; // Required for PUN
-using TMPro;      // Required for TextMeshPro
+using TMPro;
+using HourPeak.Settings;
+using System;
 
-public class TimerDisplay : MonoBehaviourPun
+/// <summary>
+/// Отображение таймера с цветовой индикацией в зависимости от оставшегося времени.
+/// Цвета меняются в зависимости от уровня сложности и критичности времени.
+/// </summary>
+public class TimerDisplay : MonoBehaviour
 {
+    #region Constants
+
+    /// <summary>
+    /// Формат времени M:SS:ms (минуты:секунды:миллисекунды).
+    /// </summary>
+    private const string TIME_FORMAT = "{0:0}:{1:00}";
+
+    #endregion
+
+    #region Fields
+
     [Header("UI References")]
-    [Tooltip("Assign the TextMeshPro - Text (UI) element for the timer here.")]
-    public TextMeshProUGUI timerText;
+    [Tooltip("Текст таймера (TextMeshPro)")]
+    [SerializeField] private TMP_Text timerText;
 
-    [Tooltip("Assign the End Menu Panel (GameObject) when time is up.")]
-    public GameObject endMenuPanel;
+    [Tooltip("Меню квестового режима Историк транспорта (показывается когда собрано вовремя)")]
+    [SerializeField] private GameObject transportHistorianQuestMode;
+    
+    [Tooltip("Меню конца игры (показывается когда время вышло)")]
+    [SerializeField] private GameObject endMenu;
 
-    [Header("Timer Settings")]
-    [Tooltip("The total time allowed for assembly in seconds.")]
-    public float maxTime = 240f; // 4 minutes default
-
-    [Header("Color Thresholds (Remaining Seconds)")]
-    [Tooltip("Time is start default Safety color (White).")]
-    public float defaultThreshold = 30f;
-
-    [Tooltip("Time remaining to switch to Warning color (Yellow).")]
-    public float warningThreshold = 60f;
-
-    [Tooltip("Time remaining to switch to Critical color (Red).")]
-    public float criticalThreshold = 120f;
-
-    [Tooltip("Time is up to switch to Failed color (Black).")]
-    public float failedThreshold = 240f;
+    [Tooltip("Меню конца игры (показывается когда собрано вовремя, но квестовый режим Историк транспорта пройден)")]
+    [SerializeField] private GameObject endMenu2;
 
     [Header("Colors")]
-    public Color defaultColor = Color.white;
-    public Color warningColor = Color.yellow;
-    public Color criticalColor = Color.red;
-    public Color failedColor = Color.black;
+    [Tooltip("Безопасное время (спокойствие) - белый")]
+    [SerializeField] private Color safeColor = Color.white;
+    
+    [Tooltip("Серьёзное время (предупреждение) - жёлтый")]
+    [SerializeField] private Color warningColor = Color.yellow;
+    
+    [Tooltip("Критическое время (опасность) - красный")]
+    [SerializeField] private Color dangerColor = Color.red;
+    
+    [Tooltip("Последний шанс (эскалация) - бордовый")]
+    [SerializeField] private Color lastChanceColor = new Color(0.5f, 0f, 0f);
+    
+    [Tooltip("Время вышло (провал) - чёрный")]
+    [SerializeField] private Color timeUpColor = Color.black;
 
-    // Internal variables
-    private float currentTime;
-    private bool isTimerRunning = false;
+    #endregion
 
-    void Start()
-    {
-        // Initialize timer
-        currentTime = maxTime;
-
-        // Ensure End Menu is hidden at start
-        if (endMenuPanel != null)
-        {
-            endMenuPanel.SetActive(false);
-        }
-
-        // Start the timer automatically (or call StartTimer() via RPC when game starts)
-        if (PhotonNetwork.IsMasterClient)
-        {
-            photonView.RPC("StartTimer", RpcTarget.All);
-        }
-    }
-
-    void Update()
-    {
-        if (!isTimerRunning) return;
-
-        // Only the Master Client calculates the time to keep everyone in sync
-        if (PhotonNetwork.IsMasterClient)
-        {
-            currentTime -= Time.deltaTime;
-
-            // Sync time to other clients
-            photonView.RPC("RpcUpdateTime", RpcTarget.Others, currentTime);
-
-            // Check for Time Out
-            if (currentTime <= 0f)
-            {
-                currentTime = 0f;
-                photonView.RPC("RpcOnTimeRunOut", RpcTarget.All);
-            }
-        }
-
-        // Update Visuals locally every frame
-        UpdateVisuals(currentTime);
-    }
+    #region Global time state
 
     /// <summary>
-    /// Starts the timer.
+    /// Текущее оставшееся время (в секундах).
     /// </summary>
-    [PunRPC]
-    public void StartTimer()
-    {
-        currentTime = maxTime;
-        isTimerRunning = true;
-        UpdateVisuals(currentTime);
-
-        // Hide End Menu if restarting
-        if (endMenuPanel != null)
-        {
-            endMenuPanel.SetActive(false);
-        }
-    }
+    public static float time { get; private set; }
+    
+    /// <summary>
+    /// Общее время на уровне сложности.
+    /// </summary>
+    public static float totalTime { get; private set; }
 
     /// <summary>
-    /// RPC to update the time on all clients.
+    /// Состояние завершения уровня.
     /// </summary>
-    [PunRPC]
-    private void RpcUpdateTime(float time)
-    {
-        currentTime = time;
-    }
+    public static bool isFinished { get; private set; }
+    
+    /// <summary>
+    /// Флаг: запущен ли таймер.
+    /// </summary>
+    public static bool isRunning { get; private set; }
 
     /// <summary>
-    /// Called when time reaches 0.
+    /// Состояние провала уровня.
     /// </summary>
-    [PunRPC]
-    private void RpcOnTimeRunOut()
-    {
-        isTimerRunning = false;
-        UpdateVisuals(0f); // Ensure it shows 00:00
+    public static bool isFailed { get; private set; }
 
-        // Show End Menu
-        if (endMenuPanel != null)
+    #endregion
+
+    #region Public Methods
+
+    public void SetIsRunning(bool isRunning)
+    {
+        TimerDisplay.isRunning = isRunning;
+    }
+
+    public void SetIsFinished(bool isFinished)
+    {
+        TimerDisplay.isFinished = isFinished;
+    }
+
+    #endregion
+
+    #region Unity Lifecycle
+
+    /// <summary>
+    /// Самостоятельная инициализация
+    /// </summary>
+    public void Awake()
+    {
+        TimerColorThreshold();
+        isRunning = true;
+        isFinished = false;
+        if (isFirstScene)
         {
-            endMenuPanel.SetActive(true);
+            time = 0f;
         }
     }
 
     /// <summary>
-    /// Updates the text and color based on the remaining time.
+    /// Обновляет UI.
     /// </summary>
-    private void UpdateVisuals(float time)
+    public void Update()
     {
-        if (timerText == null) return;
+        if (!isRunning)
+            return;
 
-        // Format time as Minutes:Seconds (e.g., 04:59)
-        int minutes = Mathf.FloorToInt(time / 60F);
-        int seconds = Mathf.FloorToInt(time % 60F);
-        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        time += Time.deltaTime;
+        timerText.text = FormatTime(time);
+        UpdateColor();
 
-        // Determine Color
-        if (time <= criticalThreshold)
+        if (time >= totalTime)
+            TimeUp();
+
+        if (isFinished)
+            OnIsFinished();
+    }
+
+    #endregion
+
+    #region Timer Logic
+
+    /// <summary>
+    /// Вызывается когда таймер завершён.
+    /// </summary>
+    public void OnIsFinished()
+    {
+        if (isFinished)
         {
-            timerText.color = criticalColor;
-        }
-        else if (time <= warningThreshold)
-        {
-            timerText.color = warningColor;
+            ShowTransportHistorianQuestMode();
         }
         else
         {
-            timerText.color = defaultColor;
+            ShowEndMenu();
+        }
+
+        Debug.Log("Собрано вовремя");
+    }
+
+    /// <summary>
+    /// Вызывается когда время вышло.
+    /// </summary>
+    private void TimeUp()
+    {
+        Debug.Log("Время вышло! Обновляем цвет на чёрный");
+        isRunning = false;
+        isFailed = true;
+        ShowEndMenu();
+    }
+
+    /// <summary>
+    /// Показывает меню конца игры.
+    /// </summary>
+    private void ShowEndMenu()
+    {
+        if (isRunning)
+        {
+            endMenu.SetActive(false);
+            Debug.Log("EndMenu не показан во время прохождения этапа");
+        }
+
+        else if (isFinished)
+        {
+            endMenu2.SetActive(true);
+            Debug.Log("EndMenu2 показан после успешного прохождения этапа, но квестовый режим историк транспорта пройден");
+        }
+
+        else if (time >= totalTime)
+        {
+            endMenu.SetActive(true);
+            Debug.Log("EndMenu показан после провального прохождения этапа");
+        }
+
+        else
+        {
+            endMenu.SetActive(false);
+            Debug.Log("EndMenu не показан во время прохождения этапа");
         }
     }
+
+    /// <summary>
+    /// Показывает меню квестового режима "Историк транспорта".
+    /// </summary>
+    private void ShowTransportHistorianQuestMode()
+    {
+        if (isRunning)
+        {
+            transportHistorianQuestMode.SetActive(false);
+            Debug.Log("TransportHistorianQuestMode не показан во время прохождения этапа");
+        }
+
+        else if (isFinished)
+        {
+            transportHistorianQuestMode.SetActive(true);
+            Debug.Log("TransportHistorianQuestMode показан после успешного прохождения этапа");
+        }
+
+        else if (time >= totalTime)
+        {
+            endMenu.SetActive(true);
+            Debug.Log("EndMenu показан после провального прохождения этапа");
+        }
+
+        else
+        {
+            endMenu.SetActive(false);
+            Debug.Log("EndMenu не показан во время прохождения этапа");
+        }
+    }
+
+    #endregion
+
+    #region UI Update
+
+    private void TimerColorThreshold()
+    {
+        switch (isRunning)
+        {
+            case Color safeColor:
+                time = 0f;
+                break;
+            case Color warningColor:
+                time = 30f;
+                break;
+            case Color dangerColor:
+                time = 60f;
+                break;
+            case Color lastChanceColor:
+                time = 120f;
+                break;
+            case Color timeUpColor:
+                totalTime = 240f;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Обновляет цвет таймера в зависимости от ПРОШЕДШЕГО времени.
+    /// </summary>
+    private void UpdateColor()
+    {        
+        // Определяем цвет на основе прошедшего времени
+        if (time < totalTime/8)
+        {
+            // Спокойное время: прошло 0-12.5%
+            timerText.color = safeColor;
+        }
+        else if (time < totalTime/4)
+        {
+            // Серьёзное время: прошло 12.5-25%
+            timerText.color = warningColor;
+        }
+        else if (time < totalTime/2)
+        {
+            // Критическое время: прошло 25-50%
+            timerText.color = dangerColor;
+        }
+        else if (time < totalTime)
+        {
+            // Последний шанс: прошло 50-100%
+            timerText.color = lastChanceColor;
+        }
+        else
+        {
+            // Время вышло
+            timerText.color = timeUpColor;
+        }
+    }
+
+    #endregion
+
+    #region Utilities
+
+    /// <summary>
+    /// Форматирует время в MM:SS:ms (минуты:секунды:миллисекунды).
+    /// </summary>
+    private static string FormatTime(float time)
+    {
+        int minutes = Mathf.FloorToInt(time / 60);
+        int seconds = Mathf.FloorToInt(time % 60);
+        return string.Format(TIME_FORMAT, minutes, seconds);
+    }
+
+    #endregion
 }

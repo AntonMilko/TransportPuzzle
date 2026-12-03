@@ -2,142 +2,83 @@ using UnityEngine;
 using Photon.Pun; // Required for PUN
 using UnityEngine.UI; // Required for UI Images
 
-public class IndicatorSuccessForEndMenu : MonoBehaviourPun
+namespace TransportPuzzle.Samples.Runtime
 {
-    [Header("UI References")]
-    [Tooltip("The Image (Indicator) that will move to the right.")]
-    public RectTransform indicatorImage;
-
-    [Tooltip("The parent RectTransform that defines the movement area.")]
-    public RectTransform movementArea;
-
-    [Header("Settings")]
-    [Tooltip("The maximum time allowed (in seconds).")]
-    public float successTime = 30f;
-    public float acceptableTime = 60f;
-    public float normalTime = 120f;
-    public float failTime = 240f;
-
-    [Tooltip("The target X position (anchored position) for a perfect time.")]
-    public float targetSuccessX = 300f;
-
-    [Tooltip("Speed of the animation.")]
-    public float moveSpeed = 5f;
-
-    [Header("Colors")]
-    [Tooltip("Color for a fast assembly (Success).")]
-    public Color successColor = Color.green;
-
-    [Tooltip("Color for an acceptable assembly.")]
-    public Color acceptableColor = Color.blue;
-
-    [Tooltip("Color for a slow assembly (Normal).")]
-    public Color normalColor = Color.yellow;
-
-    [Tooltip("Color for a failed assembly.")]
-    public Color failColor = Color.black;
-
-    // Internal variables
-    private Vector2 targetPosition;
-    private Color targetColor;
-    private bool isMoving = false;
-    private bool maxTime;
-
-    void Start()
+    public class IndicatorSuccessForEndMenu : MonoBehaviour
     {
-        // Initialize indicator at the start position (Left)
-        if (indicatorImage != null)
-        {
-            indicatorImage.anchoredPosition = new Vector2(0, indicatorImage.anchoredPosition.y);
+        #region Fields
 
-            // Initialize color to default (White or Gray)
-            Image imgComponent = indicatorImage.GetComponent<Image>();
-            if (imgComponent != null) imgComponent.color = Color.gray;
+        [Header("UI References")]
+        [SerializeField] private Image progressFill;
+        [SerializeField] private Slider resultSlider;
+        
+        [Header("Colors")]
+        [Tooltip("Превосходно (шустро) - зелёный")]
+        [SerializeField] private Color perfectColor = new Color(0f, 0.8f, 0f);
+        
+        [Tooltip("Супер (быстро) - синий")]
+        [SerializeField] private Color superColor = new Color(0f, 0.5f, 1f);
+        
+        [Tooltip("Отлично (хорошо) - жёлтый")]
+        [SerializeField] private Color excellentColor = new Color(1f, 0.8f, 0f);
+        
+        [Tooltip("Вовремя (нормально) - красный")]
+        [SerializeField] private Color onTimeColor = new Color(1f, 0f, 0f);
+        
+        [Tooltip("Провал (опоздал) - чёрный")]
+        [SerializeField] private Color failColor = Color.black;
+
+        private float timeRatio;
+
+        #endregion
+
+        #region Unity Lifecycle
+
+        void OnEnable()
+        {
+            timeRatio = TimerDisplay.time / TimerDisplay.totalTime;
+            if (timeRatio < 0.25f)
+                timeRatio = timeRatio * 2;
+            else if (timeRatio < 0.5f)
+                timeRatio = timeRatio + 0.25f;
+            else 
+                timeRatio = timeRatio / 2 + 0.5f;
         }
-    }
 
-    void Update()
-    {
-        // Handle smooth movement locally
-        if (isMoving && indicatorImage != null)
+        void Update()
+        {           
+            resultSlider.value = Mathf.Max(resultSlider.value - Time.deltaTime, 1 - timeRatio);
+            progressFill.color = GetColorForTimeRatio(resultSlider.value);
+        }
+
+        #endregion
+
+        #region UI Update
+
+        private Color GetColorForTimeRatio(float timeRatio)
         {
-            // Move towards the target position
-            indicatorImage.anchoredPosition = Vector2.Lerp(indicatorImage.anchoredPosition, targetPosition, Time.deltaTime * moveSpeed);
-
-            // Handle Color transition
-            Image imgComponent = indicatorImage.GetComponent<Image>();
-            if (imgComponent != null)
+            if (timeRatio > 0.75f)
             {
-                imgComponent.color = Color.Lerp(imgComponent.color, targetColor, Time.deltaTime * moveSpeed);
+                return perfectColor;
             }
-
-            // Stop if close enough
-            if (Vector2.Distance(indicatorImage.anchoredPosition, targetPosition) < 0.5f)
+            else if (timeRatio > 0.5f)
             {
-                indicatorImage.anchoredPosition = targetPosition;
-                imgComponent.color = targetColor;
-                isMoving = false;
+                return superColor;
             }
-        }
-    }
-
-    /// <summary>
-    /// Call this when the assembly is complete.
-    /// Calculates the target position and color based on time.
-    /// </summary>
-    /// <param name="assemblyTime">How long it took to assemble.</param>
-    [PunRPC]
-    public void OnAssemblyComplete(float assemblyTime)
-    {
-        // 1. Determine Success Level and Color
-        if (maxTime)
-        {
-            // Time ran out
-            targetColor = failColor;
-            targetPosition = new Vector2(0, indicatorImage.anchoredPosition.y);
-            Debug.Log("Time ran out. Indicator stays black/Left.");
-        }
-        else
-        {
-            // Calculate percentage (0.0 to 1.0)
-            // Lower time = Higher percentage = Further to the right
-            float percentage = 1f - (assemblyTime);
-
-            // Calculate new X position
-            float newX = percentage * targetSuccessX;
-            targetPosition = new Vector2(newX, indicatorImage.anchoredPosition.y);
-
-            // Determine Color based on percentage
-            if (percentage > 0.66f)
+            else if (timeRatio > 0.25f)
             {
-                targetColor = successColor; // Fast (Green)
+                return excellentColor;
+            }
+            else if (timeRatio > 0f)
+            {
+                return onTimeColor;
             }
             else
             {
-                targetColor = acceptableColor; // Acceptable (Yellow)
+                return failColor;
             }
-
-            Debug.Log("Assembly Complete. Moving indicator to: " + targetPosition);
         }
 
-        isMoving = true;
-    }
-
-    /// <summary>
-    /// Resets the indicator to the start (Left).
-    /// Call this when restarting the stage.
-    /// </summary>
-    [PunRPC]
-    public void ResetIndicator()
-    {
-        if (indicatorImage != null)
-        {
-            indicatorImage.anchoredPosition = new Vector2(0, indicatorImage.anchoredPosition.y);
-            Image imgComponent = indicatorImage.GetComponent<Image>();
-            if (imgComponent != null) imgComponent.color = Color.gray;
-        }
-        targetPosition = indicatorImage.anchoredPosition;
-        targetColor = Color.gray;
-        isMoving = false;
+        #endregion
     }
 }

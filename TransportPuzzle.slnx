@@ -44,7 +44,6 @@
   <Project Path="Unity.InferenceEngine.csproj" />
   <Project Path="Unity.XR.ARKit.Editor.csproj" />
   <Project Path="Unity.XR.CoreUtils.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.XR.Simulation.Editor.csproj" />
   <Project Path="PhotonUnityNetworking.Editor.csproj" />
   <Project Path="Unity.AI.Assistant.Editor.csproj" />
@@ -64,6 +63,7 @@
   <Project Path="PhotonUnityNetworking.csproj" />
   <Project Path="Unity.Services.Core.csproj" />
   <Project Path="Unity.VisualScripting.Flow.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.AI.Pbr.csproj" />
   <Project Path="Unity.XR.ARFoundation.csproj" />
   <Project Path="Unity.PerformanceTesting.csproj" />

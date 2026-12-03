@@ -1,113 +1,289 @@
+using Photon.Pun;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
-public class SavingSettingsGame : MonoBehaviour
+namespace TransportPuzzle.Settings
 {
-    [Header("UI References")]
-    [Tooltip("Assign the Slider that controls Brightness.")]
-    public Slider brightnessSlider;
-
-    [Tooltip("Assign the Slider that controls Mouse Sensitivity.")]
-    public Slider sensitivitySlider;
-
-    // Keys used to identify data in PlayerPrefs
-    private const string KEY_BRIGHTNESS = "Settings_Brightness";
-    private const string KEY_SENSITIVITY = "Settings_Sensitivity";
-
-    // Flag to ensure we don't save settings before they have been loaded
-    private bool settingsLoaded = false;
-
-    void Awake()
-    {
-        // Keep this GameObject alive when loading new scenes (Optional)
-        // DontDestroyOnLoad(this.gameObject);
-    }
-
-    void Start()
-    {
-        // Load the saved settings immediately when the game starts
-        LoadSettings();
-        settingsLoaded = true;
-    }
-
-    // Called when the player quits the game
-    private void OnApplicationQuit()
-    {
-        SaveSettings();
-    }
-
-    // Called when the application loses focus (e.g., player tabs out)
-    private void OnApplicationPause(bool pauseStatus)
-    {
-        if (pauseStatus && settingsLoaded)
-        {
-            SaveSettings();
-        }
-    }
-
     /// <summary>
-    /// Saves the current values of the sliders to the system registry.
+    /// Менеджер сохранения настроек игры.
+    /// Автоматически сохраняет все настройки при выходе из меню настроек.
     /// </summary>
-    public void SaveSettings()
+    public class SavingSettingsGame : MonoBehaviour
     {
-        if (brightnessSlider != null)
+        #region Constants
+
+        /// <summary>
+        /// Версия сохранения (для миграции при изменениях структуры).
+        /// </summary>
+        private const int SAVE_VERSION = 1;
+
+        /// <summary>
+        /// Ключ для версии сохранения.
+        /// </summary>
+        private const string PREFS_KEY_VERSION = "SettingsVersion";
+
+        #endregion
+
+        #region Configuration
+
+        [Header("UI References")]
+        [SerializeField] private Button exitSettingsButton;
+        [SerializeField] private Button saveSettingsButton;
+
+        [Header("Confirmation Dialog")]
+        [SerializeField] private Button confirmExitButton;
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        /// Флаг выхода из настроек.
+        /// </summary>
+        private bool IsExiting { get; set; }
+
+        #endregion
+
+        #region Singleton
+
+        private static SavingSettingsGame _instance;
+
+        /// <summary>
+        /// Глобальный экземпляр.
+        /// </summary>
+        public static SavingSettingsGame Instance
         {
-            PlayerPrefs.SetFloat(KEY_BRIGHTNESS, brightnessSlider.value);
-        }
-
-        if (sensitivitySlider != null)
-        {
-            PlayerPrefs.SetFloat(KEY_SENSITIVITY, sensitivitySlider.value);
-        }
-
-        // Writes the saved preferences to disk
-        PlayerPrefs.Save();
-
-        Debug.Log("Game Settings Saved Successfully.");
-    }
-
-    /// <summary>
-    /// Loads the saved values and applies them to the sliders.
-    /// </summary>
-    public void LoadSettings()
-    {
-        // 1. Load Brightness
-        if (brightnessSlider != null)
-        {
-            if (PlayerPrefs.HasKey(KEY_BRIGHTNESS))
+            get
             {
-                brightnessSlider.value = PlayerPrefs.GetFloat(KEY_BRIGHTNESS);
-            }
-            else
-            {
-                // If no save exists, ensure it matches the default value in the Inspector
-                // (Optional: You can force a specific default here if needed)
+                if (_instance == null)
+                {
+                    _instance = FindFirstObjectByType<SavingSettingsGame>();
+                    if (_instance == null)
+                    {
+                        var go = new GameObject("SavingSettingsGame");
+                        _instance = go.AddComponent<SavingSettingsGame>();
+                        DontDestroyOnLoad(go);
+                    }
+                }
+                return _instance;
             }
         }
 
-        // 2. Load Sensitivity
-        if (sensitivitySlider != null)
+        #endregion
+
+        #region Events
+
+        /// <summary>
+        /// Событие при успешном сохранении настроек.
+        /// </summary>
+        public event Action OnSettingsSaved;
+
+        /// <summary>
+        /// Событие при выходе из настроек.
+        /// </summary>
+        public event Action OnExitSettings;
+
+        /// <summary>
+        /// Событие при отмене выхода.
+        /// </summary>
+        public event Action OnCancelExit;
+
+        #endregion
+
+        #region Unity Lifecycle
+
+        private void Awake()
         {
-            if (PlayerPrefs.HasKey(KEY_SENSITIVITY))
+            if (_instance == null)
             {
-                sensitivitySlider.value = PlayerPrefs.GetFloat(KEY_SENSITIVITY);
+                _instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+
+            InitializeUI();
+            Debug.Log("✅ SavingSettingsGame инициализирован");
+        }
+
+        private void OnDestroy()
+        {
+            RemoveUIListeners();
+        }
+
+        #endregion
+
+        #region Initialization
+
+        /// <summary>
+        /// Инициализирует UI элементы и слушатели событий.
+        /// </summary>
+        private void InitializeUI()
+        {
+            if (saveSettingsButton != null)
+            {
+                saveSettingsButton.onClick.AddListener(OnSaveSettingsClicked);
+            }
+
+            Debug.Log("✅ UI слушатели инициализированы");
+        }
+
+        /// <summary>
+        /// Удаляет слушатели UI для предотвращения утечек памяти.
+        /// </summary>
+        private void RemoveUIListeners()
+        {
+            if (saveSettingsButton != null)
+                saveSettingsButton.onClick.RemoveListener(OnSaveSettingsClicked);
+        }
+
+        #endregion
+
+        #region Public Methods
+
+        /// <summary>
+        /// Сохраняет все настройки игры.
+        /// </summary>
+        public void SaveAllSettings()
+        {
+            try
+            {
+                Debug.Log("💾 Сохранение настроек...");
+
+                // Сохраняем яркость через Singleton
+                Brightness.Instance.SaveSettings();
+                Debug.Log($"✅ Яркость сохранена");
+
+                // Сохраняем чувствительность через Singleton
+                Sensitivity.Instance.SaveSettings();
+                Debug.Log("✅ Чувствительность сохранена");
+
+                // Сохраняем версию
+                PlayerPrefs.SetInt(PREFS_KEY_VERSION, SAVE_VERSION);
+                PlayerPrefs.Save();
+
+                OnSettingsSaved?.Invoke();
+                Debug.Log("✅ Все настройки успешно сохранены");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"❌ Ошибка при сохранении настроек: {ex.Message}");
             }
         }
 
-        Debug.Log("Game Settings Loaded.");
-    }
+        /// <summary>
+        /// Загружает все настройки игры.
+        /// </summary>
+        public void LoadAllSettings()
+        {
+            try
+            {
+                Debug.Log("📂 Загрузка настроек...");
 
-    /// <summary>
-    /// Resets settings to defaults by deleting the saved keys and reloading.
-    /// </summary>
-    public void ResetSettings()
-    {
-        PlayerPrefs.DeleteKey(KEY_BRIGHTNESS);
-        PlayerPrefs.DeleteKey(KEY_SENSITIVITY);
+                // Настройки загружаются автоматически в Singleton
+                Debug.Log($"✅ Сложность загружена: {SettingDifficulty.Instance.GetCurrentDifficultyName()}");
+                Debug.Log("✅ Чувствительность загружена");
 
-        // Reloads the default values from the Inspector
-        LoadSettings();
+                Debug.Log("✅ Все настройки успешно загружены");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"❌ Ошибка при загрузке настроек: {ex.Message}");
+            }
+        }
 
-        Debug.Log("Settings Reset to Defaults.");
+        /// <summary>
+        /// Сбрасывает все настройки к значениям по умолчанию.
+        /// </summary>
+        public void ResetAllSettingsToDefault()
+        {
+            try
+            {
+                Debug.Log("🔄 Сброс настроек к значениям по умолчанию...");
+
+                // Сброс яркости через Singleton
+                Brightness.Instance.ResetToDefaults(DifficultyLevel.Beginner);
+                Debug.Log("✅ Яркость сброшена");
+
+                // Сброс чувствительности через Singleton
+                Sensitivity.Instance.ResetToDefaults();
+                Debug.Log("✅ Чувствительность сброшена");
+
+                // Сохраняем сброс
+                SaveAllSettings();
+
+                Debug.Log("✅ Все настройки сброшены");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"❌ Ошибка при сбросе настроек: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Очищает все сохранённые настройки.
+        /// </summary>
+        public void ClearAllSettings()
+        {
+            try
+            {
+                Debug.Log("🗑️ Очистка всех настроек...");
+                PlayerPrefs.DeleteAll();
+                PlayerPrefs.Save();
+                Debug.Log("✅ Все настройки очищены");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"❌ Ошибка при очистке настроек: {ex.Message}");
+            }
+        }
+
+        #endregion
+
+        #region UI Event Handlers
+
+        /// <summary>
+        /// Обработчик нажатия на кнопку сохранения настроек.
+        /// </summary>
+        private void OnSaveSettingsClicked()
+        {
+            Debug.Log("💾 Нажата кнопка сохранения настроек");
+            SaveAllSettings();
+            OnExitSettings?.Invoke();
+        }
+
+        /// <summary>
+        /// Обработчик нажатия на кнопку отмены.
+        /// </summary>
+        private void OnCancelClicked()
+        {
+            Debug.Log("❌ Нажата кнопка отмены");
+            OnCancelExit?.Invoke();
+        }
+
+        #endregion
+
+        #region Debug
+
+        /// <summary>
+        /// Выводит все сохранённые настройки в консоль.
+        /// </summary>
+        public void DebugLogAllSettings()
+        {
+            Debug.Log("═══════════════════════════════");
+            Debug.Log("📊 Все сохранённые настройки");
+            Debug.Log("═══════════════════════════════");
+
+            Debug.Log($"Версия сохранения: {PlayerPrefs.GetInt(PREFS_KEY_VERSION, 0)}");
+
+            // Сложность через Singleton
+            SettingDifficulty.Instance.DebugLogAllDifficulties();
+
+            // Чувствительность через Singleton
+            SettingSensitivity.Instance.DebugLogSettings();
+
+            Debug.Log("═══════════════════════════════");
+        }
+
+        #endregion
     }
 }
