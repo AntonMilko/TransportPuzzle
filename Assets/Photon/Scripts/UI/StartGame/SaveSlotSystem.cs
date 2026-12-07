@@ -1,8 +1,10 @@
 using Photon.Pun;
+using Photon.Realtime;
 using System;
 using System.Collections.Generic;
 using TMPro;
 using UI.StartMenu.Photon.Pun;
+using TransportPuzzle.Stage.StageData;
 using UnityEngine;
 
 /// <summary>
@@ -19,7 +21,7 @@ public class SaveSlotSystem : MonoBehaviour
     [SerializeField] private List<TextMeshProUGUI> _dateTimeTexts = new List<TextMeshProUGUI>();
 
     [Header("Ссылка на следующее меню")]
-    [SerializeField] private LevelMenuManager levelMenuManager;
+    public GameObject createOrJoinRoomMenu;
 
     #endregion
 
@@ -46,9 +48,7 @@ public class SaveSlotSystem : MonoBehaviour
         gameObject.SetActive(false);
 
         SaveManager.LoadGame(slotIndex);
-        levelMenuManager.UpdateAllPartsState();
-
-        levelMenuManager.gameObject.SetActive(true);
+        createOrJoinRoomMenu.SetActive(true);
     }
 
     public void UpdateDateTimeText()

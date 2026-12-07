@@ -1,19 +1,12 @@
 using Photon.Pun;
+using Photon.Realtime;
 using System;
-using TransportPuzzle.Settings;
 using UnityEngine;
 
-/// <summary>
-/// Data container for game save information.
-/// Stores player progress, level state, and metadata.
-/// </summary>
 [Serializable] public class SaveData
 {
     #region Metadata
 
-    /// <summary>
-    /// Timestamp when the save was last modified.
-    /// </summary>
     public DateTime LastModified
     {
         get => DateTime.FromBinary(LastModifiedValue);
@@ -22,50 +15,23 @@ using UnityEngine;
 
     [SerializeField] private long LastModifiedValue;
 
-    /// <summary>
-    /// Formatted date string for display.
-    /// </summary>
     public string FormattedDate => LastModified.ToString("dd.MM.yyyy HH:mm");
 
     #endregion
 
-    #region Player Progress
+    #region TransportPuzzle Progress (24 этапов)
 
-    /// <summary>
-    /// Current difficulty level.
-    /// </summary>
-    public int DifficultyLevel;
-
-    #endregion
-
-    #region Hour-Peak Progress (36 уровней × 2 части)
-
-    /// <summary>
-    /// Звёзды за утренние части (индекс = базовый уровень 0-35, значения 0-3).
-    /// </summary>
-    public int[] MorningStars;
-
-    /// <summary>
-    /// Звёзды за вечерние части (индекс = базовый уровень 0-35, значения 0-3).
-    /// </summary>
-    public int[] EveningStars;
+    public int[] StageStars;
 
     #endregion
 
     #region Constructors
 
-    /// <summary>
-    /// Инициализирует массивы прогресса Hour-Peak (36 уровней).
-    /// </summary>
     private void InitializeHourPeakProgress()
     {
-        MorningStars = new int[36];
-        EveningStars = new int[36];
+        StageStars = new int[24];
     }
 
-    /// <summary>
-    /// Creates a new save with default values.
-    /// </summary>
     public SaveData()
     {
         InitializeHourPeakProgress();

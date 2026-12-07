@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace HourPeak.Samples.Runtime
+namespace TransportPuzzle.Samples.Runtime
 {
     public class ChangeScene2 : MonoBehaviour
     {

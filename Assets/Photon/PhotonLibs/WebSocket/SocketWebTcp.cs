@@ -175,7 +175,7 @@ namespace ExitGames.Client.Photon
         /// Extended proxy support is available to Industries Circle members. Where available, proxy addresses may be defined as 'auto:', 'pac:' or 'system:'.
         /// In all other cases, the proxy address is used as is and fails to read configs (if one of the listed schemes is used).
         ///
-        /// Requires file ProxyAutoConfig.cs and compile define: WEBSOCKET_PROXYCONFIG_SUPPORT.
+        /// Requires file ProxyAutoConfig.cs and compile define: WEBSOCKET_PROXYCONFIG
         /// </remarks>
         /// <param name="proxyAddress">Proxy address from the server configuration.</param>
         /// <param name="url">Url to connect to (one of the Photon servers).</param>
@@ -319,10 +319,14 @@ namespace ExitGames.Client.Photon
                     data = trimmedData;
                 }
 
-                if (this.sock != null)
+                if (this.sock == null)
                 {
-                    this.sock.Send(data);
+                    // a Disconnect() may null the socket while a send is in progress: report Skipped instead of
+                    // silently returning Success for a message that was never sent
+                    return PhotonSocketError.Skipped;
                 }
+
+                this.sock.Send(data);
             }
             catch (Exception e)
             {
@@ -352,7 +356,10 @@ namespace ExitGames.Client.Photon
 
             try
             {
-                this.HandleReceivedDatagram(buf, len, false);
+                // willBeReused must be true: the JsLib implementation re-uses its receiveBuffer across messages
+                // (WebSocket.RecvCallbackInstance), so the DEBUG network-sim path has to copy before deferring.
+                // websocket-sharp delivers a fresh array per message but can use the same (safe) flag.
+                this.HandleReceivedDatagram(buf, len, true);
             }
             catch (Exception e)
             {

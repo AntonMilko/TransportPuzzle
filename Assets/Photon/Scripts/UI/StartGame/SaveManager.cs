@@ -4,13 +4,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
-using TransportPuzzle.Stages;
 using TransportPuzzle.Settings;
+using TransportPuzzle.Stage.StageData;
 
-/// <summary>
-/// Manages game save/load operations with file persistence.
-/// Supports multiple save slots with DateTime metadata.
-/// </summary>
 public static class SaveManager
 {
     #region Configuration
@@ -18,19 +14,10 @@ public static class SaveManager
     private static int slotIndex = -1;
     private static TotalSaveData totalSaveData;
 
-    /// <summary>
-    /// Base directory for save files (relative to Application.persistentDataPath).
-    /// </summary>
     private const string saveDirectoryName = "TransportPuzzleSaves";
 
-    /// <summary>
-    /// File extension for save files.
-    /// </summary>
     private const string fileExtension = ".json";
 
-    /// <summary>
-    /// Имя файла для хранения данных сохранения.
-    /// </summary>
     private const string totalSaveName = "rush_hour_progress.json";
 
     #endregion
@@ -76,25 +63,16 @@ public static class SaveManager
         }
     }
 
-    /// <summary>
-    /// Сохраняет данные игры в указанный слот.
-    /// </summary>
-    /// <param name="slotIndex">Индекс слота (от 0 до MaxSaveSlots-1).</param>
-    /// <param name="saveData">Данные для сохранения.</param>
-    /// <returns>True, если сохранение прошло успешно.</returns>
     public static bool SaveGame()
     {
         try
         {
             SaveData saveData = new SaveData();
 
-            // Save passed level
             saveData.StageStars = LevelMenuManager._stageStars;
 
-            // Serialize to JSON
             string json = JsonUtility.ToJson(saveData, true);
 
-            // Write to file
             string filePath = GetSaveFilePath(slotIndex);
             File.WriteAllText(filePath, json);
             DateTime[] dates = totalSaveData.GetDateTimes();
@@ -116,11 +94,6 @@ public static class SaveManager
 
     #region Load Operations
 
-    /// <summary>
-    /// Загружает данные игры из указанного слота.
-    /// </summary>
-    /// <param name="slotIndex">Индекс слота (от 0 до MaxSaveSlots-1).</param>
-    /// <returns>Загруженные данные или null, если не удалось.</returns>
     public static SaveData LoadGame(int slotIndex)
     {
         try
@@ -134,7 +107,6 @@ public static class SaveManager
                 return null;
             }
 
-            // Read and deserialize
             string json = File.ReadAllText(filePath);
             var saveData = JsonUtility.FromJson<SaveData>(json);
             Debug.Log("Есть ли баги в SaveData" + saveData.StageStars[0]);
@@ -156,12 +128,8 @@ public static class SaveManager
         }
     }
 
-    /// <summary>
-    /// Applies loaded save data to current game state.
-    /// </summary>
     private static void ApplySaveData(SaveData saveData)
     {
-        // Импортируем прогресс TransportPuzzle в LevelMenuManager
         LevelMenuManager._stageStars = saveData.StageStars;
     }
 
@@ -169,9 +137,6 @@ public static class SaveManager
 
     #region Save Management
 
-    /// <summary>
-    /// Gets file path for a slot.
-    /// </summary>
     private static string GetSaveFilePath(int slotIndex)
     {
         return Path.Combine(Application.persistentDataPath, saveDirectoryName, $"save_{slotIndex:00}{fileExtension}");

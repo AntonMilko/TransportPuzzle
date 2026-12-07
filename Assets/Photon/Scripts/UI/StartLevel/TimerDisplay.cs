@@ -1,7 +1,6 @@
 using Photon.Pun;
 using UnityEngine;
 using TMPro;
-using HourPeak.Settings;
 using System;
 
 /// <summary>
@@ -49,6 +48,8 @@ public class TimerDisplay : MonoBehaviour
     
     [Tooltip("Время вышло (провал) - чёрный")]
     [SerializeField] private Color timeUpColor = Color.black;
+
+    private Color currentColor;
 
     #endregion
 
@@ -105,7 +106,7 @@ public class TimerDisplay : MonoBehaviour
         TimerColorThreshold();
         isRunning = true;
         isFinished = false;
-        if (isFirstScene)
+        if (isRunning)
         {
             time = 0f;
         }
@@ -228,22 +229,22 @@ public class TimerDisplay : MonoBehaviour
 
     private void TimerColorThreshold()
     {
-        switch (isRunning)
+        switch (time)
         {
-            case Color safeColor:
-                time = 0f;
+            case < 30f:
+                currentColor = safeColor;
                 break;
-            case Color warningColor:
-                time = 30f;
+            case < 60f:
+                currentColor = warningColor;
                 break;
-            case Color dangerColor:
-                time = 60f;
+            case < 120f:
+                currentColor = dangerColor;
                 break;
-            case Color lastChanceColor:
-                time = 120f;
+            case < 240f:
+                currentColor = lastChanceColor;
                 break;
-            case Color timeUpColor:
-                totalTime = 240f;
+            default:
+                currentColor = timeUpColor;
                 break;
         }
     }

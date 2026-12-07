@@ -1,4 +1,5 @@
 using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
@@ -74,19 +75,10 @@ namespace TransportPuzzle.Settings
 
         #region Events
 
-        /// <summary>
-        /// Событие при успешном сохранении настроек.
-        /// </summary>
         public event Action OnSettingsSaved;
 
-        /// <summary>
-        /// Событие при выходе из настроек.
-        /// </summary>
         public event Action OnExitSettings;
 
-        /// <summary>
-        /// Событие при отмене выхода.
-        /// </summary>
         public event Action OnCancelExit;
 
         #endregion
@@ -105,18 +97,10 @@ namespace TransportPuzzle.Settings
             Debug.Log("✅ SavingSettingsGame инициализирован");
         }
 
-        private void OnDestroy()
-        {
-            RemoveUIListeners();
-        }
-
         #endregion
 
         #region Initialization
 
-        /// <summary>
-        /// Инициализирует UI элементы и слушатели событий.
-        /// </summary>
         private void InitializeUI()
         {
             if (saveSettingsButton != null)
@@ -127,9 +111,6 @@ namespace TransportPuzzle.Settings
             Debug.Log("✅ UI слушатели инициализированы");
         }
 
-        /// <summary>
-        /// Удаляет слушатели UI для предотвращения утечек памяти.
-        /// </summary>
         private void RemoveUIListeners()
         {
             if (saveSettingsButton != null)
@@ -140,24 +121,18 @@ namespace TransportPuzzle.Settings
 
         #region Public Methods
 
-        /// <summary>
-        /// Сохраняет все настройки игры.
-        /// </summary>
         public void SaveAllSettings()
         {
             try
             {
                 Debug.Log("💾 Сохранение настроек...");
 
-                // Сохраняем яркость через Singleton
-                Brightness.Instance.SaveSettings();
+                SettingBrightness.Instance?.SaveSettings();
                 Debug.Log($"✅ Яркость сохранена");
 
-                // Сохраняем чувствительность через Singleton
-                Sensitivity.Instance.SaveSettings();
+                SettingSensitivity.Instance?.SaveSettings();
                 Debug.Log("✅ Чувствительность сохранена");
 
-                // Сохраняем версию
                 PlayerPrefs.SetInt(PREFS_KEY_VERSION, SAVE_VERSION);
                 PlayerPrefs.Save();
 
@@ -170,80 +145,10 @@ namespace TransportPuzzle.Settings
             }
         }
 
-        /// <summary>
-        /// Загружает все настройки игры.
-        /// </summary>
-        public void LoadAllSettings()
-        {
-            try
-            {
-                Debug.Log("📂 Загрузка настроек...");
-
-                // Настройки загружаются автоматически в Singleton
-                Debug.Log($"✅ Сложность загружена: {SettingDifficulty.Instance.GetCurrentDifficultyName()}");
-                Debug.Log("✅ Чувствительность загружена");
-
-                Debug.Log("✅ Все настройки успешно загружены");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"❌ Ошибка при загрузке настроек: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Сбрасывает все настройки к значениям по умолчанию.
-        /// </summary>
-        public void ResetAllSettingsToDefault()
-        {
-            try
-            {
-                Debug.Log("🔄 Сброс настроек к значениям по умолчанию...");
-
-                // Сброс яркости через Singleton
-                Brightness.Instance.ResetToDefaults(DifficultyLevel.Beginner);
-                Debug.Log("✅ Яркость сброшена");
-
-                // Сброс чувствительности через Singleton
-                Sensitivity.Instance.ResetToDefaults();
-                Debug.Log("✅ Чувствительность сброшена");
-
-                // Сохраняем сброс
-                SaveAllSettings();
-
-                Debug.Log("✅ Все настройки сброшены");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"❌ Ошибка при сбросе настроек: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Очищает все сохранённые настройки.
-        /// </summary>
-        public void ClearAllSettings()
-        {
-            try
-            {
-                Debug.Log("🗑️ Очистка всех настроек...");
-                PlayerPrefs.DeleteAll();
-                PlayerPrefs.Save();
-                Debug.Log("✅ Все настройки очищены");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"❌ Ошибка при очистке настроек: {ex.Message}");
-            }
-        }
-
         #endregion
 
         #region UI Event Handlers
 
-        /// <summary>
-        /// Обработчик нажатия на кнопку сохранения настроек.
-        /// </summary>
         private void OnSaveSettingsClicked()
         {
             Debug.Log("💾 Нажата кнопка сохранения настроек");
@@ -251,37 +156,10 @@ namespace TransportPuzzle.Settings
             OnExitSettings?.Invoke();
         }
 
-        /// <summary>
-        /// Обработчик нажатия на кнопку отмены.
-        /// </summary>
         private void OnCancelClicked()
         {
             Debug.Log("❌ Нажата кнопка отмены");
             OnCancelExit?.Invoke();
-        }
-
-        #endregion
-
-        #region Debug
-
-        /// <summary>
-        /// Выводит все сохранённые настройки в консоль.
-        /// </summary>
-        public void DebugLogAllSettings()
-        {
-            Debug.Log("═══════════════════════════════");
-            Debug.Log("📊 Все сохранённые настройки");
-            Debug.Log("═══════════════════════════════");
-
-            Debug.Log($"Версия сохранения: {PlayerPrefs.GetInt(PREFS_KEY_VERSION, 0)}");
-
-            // Сложность через Singleton
-            SettingDifficulty.Instance.DebugLogAllDifficulties();
-
-            // Чувствительность через Singleton
-            SettingSensitivity.Instance.DebugLogSettings();
-
-            Debug.Log("═══════════════════════════════");
         }
 
         #endregion

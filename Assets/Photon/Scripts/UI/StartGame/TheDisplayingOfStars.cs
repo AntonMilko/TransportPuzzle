@@ -23,7 +23,7 @@ public class TheDisplayingOfStars : MonoBehaviour
 
     #region Public Methods
 
-    public void SetLevelResult(int count)
+    public void SetStageResult(int count)
     {
         ApplyStarState(star1, count >= 1);
         ApplyStarState(star2, count >= 2);
