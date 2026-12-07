@@ -14,6 +14,7 @@ namespace TransportPuzzle.Samples.Runtime.StarAppearTimings
         [SerializeField] private Image starImage2;
         [SerializeField] private Image starImage3;
 
+        [Header("Colors")]
         [Tooltip("Жёлтый цвет (активная звезда)")]
         [SerializeField] private Color yellowColor = Color.yellow;
 

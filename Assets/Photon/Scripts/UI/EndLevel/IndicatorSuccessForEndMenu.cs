@@ -14,13 +14,13 @@ namespace TransportPuzzle.Samples.Runtime
         
         [Header("Colors")]
         [Tooltip("Превосходно (шустро) - зелёный")]
-        [SerializeField] private Color perfectColor = new Color(0f, 0.8f, 0f);
+        [SerializeField] private Color perfectColor = new Color(0f, 1f, 0f);
         
         [Tooltip("Супер (быстро) - синий")]
-        [SerializeField] private Color superColor = new Color(0f, 0.5f, 1f);
+        [SerializeField] private Color superColor = new Color(0f, 0f, 1f);
         
         [Tooltip("Отлично (хорошо) - жёлтый")]
-        [SerializeField] private Color excellentColor = new Color(1f, 0.8f, 0f);
+        [SerializeField] private Color excellentColor = new Color(1f, 1f, 0f);
         
         [Tooltip("Вовремя (нормально) - красный")]
         [SerializeField] private Color onTimeColor = new Color(1f, 0f, 0f);
