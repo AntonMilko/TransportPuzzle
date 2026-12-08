@@ -9,6 +9,7 @@ public class RandomNickName : MonoBehaviour
 
     // The key used to save the name in PlayerPrefs
     private const string PLAYER_NICKNAME_KEY = "PlayerSavedNickname";
+    public static int[] _nickName = new int[0];
 
     void Start()
     {

@@ -13,7 +13,11 @@ public class TitleOfTheRank : MonoBehaviourPunCallbacks
     private TextMeshProUGUI rankText;
 
     // Private variable to store the current rank string
-    private string currentRankTitle = "Новичок";
+    private string currentRankTitle = "РќРѕРІРёС‡РѕРє";
+
+    public static float _resultRankTitle;
+
+    public static string resultRank;
 
     void Start()
     {
@@ -33,46 +37,46 @@ public class TitleOfTheRank : MonoBehaviourPunCallbacks
     /// </summary>
     private void UpdateRankTitle()
     {
-        string newRank = "Новичок"; // Default
+        string newRank = "РќРѕРІРёС‡РѕРє"; // Default
 
         // --- POSITIVE PROGRESSION ---
         if (currentLevel >= 25)
         {
-            newRank = "Мастер";
+            newRank = "РњР°СЃС‚РµСЂ";
         }
         else if (currentLevel >= 19)
         {
-            newRank = "Профессор";
+            newRank = "РџСЂРѕС„РµСЃСЃРѕСЂ";
         }
         else if (currentLevel >= 13)
         {
-            newRank = "Учёный";
+            newRank = "РЈС‡С‘РЅС‹Р№";
         }
         else if (currentLevel >= 7)
         {
-            newRank = "Профессионал";
+            newRank = "РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»";
         }
         // --- NEGATIVE REGRESSION ---
         else if (currentLevel <= -23)
         {
-            newRank = "Неудачник";
+            newRank = "Р®РЅР»РёРЅРі";
         }
         else if (currentLevel <= -17)
         {
-            newRank = "Дворник";
+            newRank = "РЈС‡РµРЅРёРє";
         }
         else if (currentLevel <= -11)
         {
-            newRank = "Уборщик";
+            newRank = "РЎС‚СѓРґРµРЅС‚";
         }
         else if (currentLevel <= -5)
         {
-            newRank = "Охранник";
+            newRank = "РџР°РґР°РІР°РЅ";
         }
         else
         {
-            // Levels between -5 and 7 (exclusive) remain "Новичок"
-            newRank = "Новичок";
+            // Levels between -5 and 7 (exclusive) remain "РќРѕРІРёС‡РѕРє"
+            newRank = "РќРѕРІРёС‡РѕРє";
         }
 
         // Only update the UI if the rank has actually changed
@@ -91,6 +95,47 @@ public class TitleOfTheRank : MonoBehaviourPunCallbacks
         }
     }
 
+    public static void UpdateTotalRankTitle()
+    {
+        // Update the rank based on the resultLevel
+        if (_resultRankTitle >= 25)
+        {
+            resultRank = "РњР°СЃС‚РµСЂ";
+        }
+        else if (_resultRankTitle >= 19)
+        {
+            resultRank = "РџСЂРѕС„РµСЃСЃРѕСЂ";
+        }
+        else if (_resultRankTitle >= 13)
+        {
+            resultRank = "РЈС‡С‘РЅС‹Р№";
+        }
+        else if (_resultRankTitle >= 7)
+        {
+            resultRank = "РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»";
+        }
+        else if (_resultRankTitle <= -23)
+        {
+            resultRank = "Р®РЅР»РёРЅРі";
+        }
+        else if (_resultRankTitle <= -17)
+        {
+            resultRank = "РЈС‡РµРЅРёРє";
+        }
+        else if (_resultRankTitle <= -11)
+        {
+            resultRank = "РЎС‚СѓРґРµРЅС‚";
+        }
+        else if (_resultRankTitle <= -5)
+        {
+            resultRank = "РџР°РґР°РІР°РЅ";
+        }
+        else
+        {
+            resultRank = "РќРѕРІРёС‡РѕРє";
+        }
+    }
+
     /// <summary>
     /// Call this method to update the level from another script.
     /// </summary>
@@ -99,5 +144,10 @@ public class TitleOfTheRank : MonoBehaviourPunCallbacks
         currentLevel = newLevel;
         // UpdateRankTitle() will be called automatically in the next Update frame,
         // or you can call it here immediately if needed.
+    }
+
+    public static void SetResultLevel(float resultRank)
+    {
+        _resultRankTitle = resultRank;
     }
 }

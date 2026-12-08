@@ -10,7 +10,8 @@ public class TotalStars : MonoBehaviour
     private void Start()
     {
         int earnedStars = LevelMenuManager._stageStars.Sum();
-        SetTotalStars(earnedStars);
+        int nickName = RandomNickName._nickName[Random.Range(0, RandomNickName._nickName.Length)];
+        SetTotalStars(earnedStars, nickName);
     }
 
     /// <summary>
@@ -18,10 +19,11 @@ public class TotalStars : MonoBehaviour
     /// Значение звёзд ограничивается диапазоном от 24 до 72.
     /// </summary>
     /// <param name="earnedStars">Общее количество звёзд, полученных игроком.</param>
-    public void SetTotalStars(int earnedStars)
+    /// <param name="nickName">Имя игрока.</param>
+    public void SetTotalStars(int earnedStars, int nickName)
     {
-        starText.text = $"Сертификат достаётся вам, в связи с тем, что вы успешно прошли Hour-peak, " +
-            $"доказывая, что оптимизировать маршрут в условиях утренних и вечерних часов-пик возможно. " +
-            $"Вы вообще логистический гений. Так держать\nОценивается успех прохождения {earnedStars} звёзд из {72}";
+        starText.text = $"Сертификат достаётся вам, {nickName}, в связи с тем, что вы успешно прошли Transport puzzle," +
+         $"доказывая, что знания по историческому процессу развития транспорта это очень важно для своего развития" +
+         $"Оценивается успех прохождения {earnedStars} звёзд из 72";
     }
 }

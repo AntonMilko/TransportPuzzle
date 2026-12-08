@@ -7,7 +7,7 @@ public class CallTeam : MonoBehaviourPunCallbacks
 {
     [Header("UI References")]
     [Tooltip("The TextMeshPro Input Field where the player types the team name.")]
-    public TMP_InputField teamNameInputField;
+    public TextMeshProUGUI teamNameText;
 
     [Header("Settings")]
     [Tooltip("The maximum number of players allowed in the team.")]
@@ -20,13 +20,13 @@ public class CallTeam : MonoBehaviourPunCallbacks
     public void OnClickCallTeamButton()
     {
         // 1. Validate Input
-        if (teamNameInputField == null || string.IsNullOrEmpty(teamNameInputField.text))
+        if (teamNameText == null || string.IsNullOrEmpty(teamNameText.text))
         {
             Debug.LogWarning("Team Name is empty!");
             return;
         }
 
-        string roomName = teamNameInputField.text;
+        string roomName = teamNameText.text;
 
         // 2. Attempt to join the room
         Debug.Log("Attempting to join team: " + roomName);
@@ -39,9 +39,9 @@ public class CallTeam : MonoBehaviourPunCallbacks
     /// </summary>
     public void ResetInputField()
     {
-        if (teamNameInputField != null)
+        if (teamNameText != null)
         {
-            teamNameInputField.text = "";
+            teamNameText.text = "";
         }
     }
 

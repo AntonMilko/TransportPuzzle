@@ -1286,10 +1286,25 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -36.2
       objectReference: {fileID: 0}
+    - target: {fileID: 256049119460213282, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 568722523560381778, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
       propertyPath: m_text
       value: "\u0412 1636 \u0433\u043E\u0434\u0443"
+      objectReference: {fileID: 0}
+    - target: {fileID: 717513311478706184, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 947625494376846639, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1005795826020526136, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
@@ -1307,9 +1322,19 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: -74.082
       objectReference: {fileID: 0}
+    - target: {fileID: 1172278001589706847, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1256023630939339645, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
       propertyPath: nextSceneName
+      value: Stage 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256023630939339645, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: nextLevelSceneName
       value: Stage 19
       objectReference: {fileID: 0}
     - target: {fileID: 1316443630221284144, guid: 85753694ece19a041aae30ffcad69f37,
@@ -1473,6 +1498,11 @@ PrefabInstance:
       value: "2. \u041A\u0430\u043A\u043E\u0435 \u0431\u044B\u043B\u043E \u0442\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u043E\u0435
         \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u0435 Boeing 747?\n"
       objectReference: {fileID: 0}
+    - target: {fileID: 3840350757793176943, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 3863915428431821695, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
       propertyPath: m_SizeDelta.x
@@ -1498,6 +1528,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4668549573286761088, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4769125811545288098, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -1508,6 +1543,11 @@ PrefabInstance:
       propertyPath: m_text
       value: "\u041A\u0440\u0430\u0441\u043D\u0430\u044F \u0428\u0430\u043F\u043A\u0430
         \u0438 \u041F\u043E\u044E\u0449\u0438\u0439 \u041A\u043E\u0437\u0451\u043B"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5834037829604825502, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6195844065880980048, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
@@ -1549,8 +1589,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7865341999527086730, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
+      propertyPath: sceneName
+      value: Stage 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865341999527086730, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
       propertyPath: stageSceneName
       value: Stage 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352749198858333379, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8734433970493700023, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
@@ -1566,6 +1616,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_text
       value: "\u0421\u0435\u0440\u044B\u0439 \u0412\u043E\u043B\u043A \u0438 \u0414\u0435\u0440\u0433\u0443\u043D\u0447\u0438\u043A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969374259307556052, guid: 85753694ece19a041aae30ffcad69f37,
+        type: 3}
+      propertyPath: sceneViewId
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9110411347178509712, guid: 85753694ece19a041aae30ffcad69f37,
         type: 3}
