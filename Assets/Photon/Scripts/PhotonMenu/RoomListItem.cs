@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Photon.Realtime;
+using Photon.Pun;
 
 public class RoomListItem : MonoBehaviour
 {
@@ -10,14 +11,17 @@ public class RoomListItem : MonoBehaviour
 
     public RoomInfo _info;
 
-    public void SetUp(RoomInfo info)
+    private ListOfTeams list;
+
+    public void SetUp(RoomInfo info, ListOfTeams _list)
     {
         _info = info;
         roomNameText.text = info.Name;
+        list = _list;
     }
 
     public void OnClick()
     {
-        Launcher.instance.JoinRoom(_info);
+        list.OnClickTeamName(_info.Name);
     }
 }

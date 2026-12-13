@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: PhotonServerSettings
   m_EditorClassIdentifier: 
   AppSettings:
-    AppIdRealtime: 49fa352d-9ab3-458f-b60d-8ace30350c39
+    AppIdRealtime: dadd7e4f-1d0a-4865-a540-b66e32f6411c
     AppIdFusion: 
     AppIdChat: 
     AppIdVoice: 
+    AppIdVideo: 
     AppVersion: 
     UseNameServer: 1
     FixedRegion: 

@@ -6,51 +6,83 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoHub/DemoHub-Scene.unity
-    guid: 7dfd47dc8b9484dd79d8636d8603a9e5
+    path: Assets/Scenes/StartMenu.unity
+    guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Photon/PhotonChat/Demos/Demo Chat/Chat-Scene.unity
-    guid: 34000188cb69376469c1894be10c5bc2
+    path: Assets/Scenes/Stage 1.unity
+    guid: 9fb342fd6786610478c08646248e3e90
   - enabled: 1
-    path: Assets/Photon/PhotonChat/Demos/DemoChat/DemoChat-Scene.unity
-    guid: ec07267f6a28fb044ac89845274e79af
+    path: Assets/Scenes/Stage 2.unity
+    guid: 3f872041ed7188a4991e91e0424e9581
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoProcedural/Procedural-Scene.unity
-    guid: e1fad393017993c4893877b645062417
+    path: Assets/Scenes/Stage 3.unity
+    guid: 81b73e8143d03324b87b6746fe9440b4
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoSlotRacer/SlotCar-Scene.unity
-    guid: 711b38c07f2cf904f81b3422c67f1825
+    path: Assets/Scenes/Stage 4.unity
+    guid: 9d4c1a764f2e4f94dae4da40d106eb2e
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunCockpit/PunCockpit-Scene.unity
-    guid: 9d6d60c803e244e51ba945a84b88757d
+    path: Assets/Scenes/Stage 5.unity
+    guid: b5247ac6b8bea074a971d9b3074298db
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoAsteroids/Scenes/DemoAsteroids-GameScene.unity
-    guid: 98efc37d6307844488eb3e4247dde7e9
+    path: Assets/Scenes/Stage 6.unity
+    guid: 2da31aeb2cd2c1a49b2a7048876556af
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoAsteroids/Scenes/DemoAsteroids-LobbyScene.unity
-    guid: c8a9d1312a49dc8488a9b32d83d659c7
+    path: Assets/Scenes/Stage 7.unity
+    guid: 0fce27c781f43644c829ae9891f5261b
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunBasics-Tutorial/Scenes/PunBasics-Launcher.unity
-    guid: bff77b01b50254edbb6edeeaba5ae8b3
+    path: Assets/Scenes/Stage 8.unity
+    guid: e282a67f26dddad46a29a732aff37407
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunBasics-Tutorial/Scenes/PunBasics-Room
-      for 1.unity
-    guid: 9b8561c6e396849a5ba48c3eb9524049
+    path: Assets/Scenes/Stage 9.unity
+    guid: fc3830608518b154e90ca3051ef620c7
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunBasics-Tutorial/Scenes/PunBasics-Room
-      for 2.unity
-    guid: 764428c63577f4580af4ce54ca9f4b1b
+    path: Assets/Scenes/Stage 10.unity
+    guid: f233bd9687df0a146845a911756bdeb9
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunBasics-Tutorial/Scenes/PunBasics-Room
-      for 3.unity
-    guid: e07afcca5bf1a41f5bd28f498656b7b8
+    path: Assets/Scenes/Stage 11.unity
+    guid: eaa7c00c4601c7d46968dbcb093c285f
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/PunBasics-Tutorial/Scenes/PunBasics-Room
-      for 4.unity
-    guid: e7a7f9734636d415ca84ef3aaf7680f6
+    path: Assets/Scenes/Stage 12.unity
+    guid: a9a99e0e66959e04db877bee18f78350
   - enabled: 1
-    path: Assets/Photon/PhotonUnityNetworking/Demos/DemoSlotRacer/SlotCar-Scene.unity
-    guid: 711b38c07f2cf904f81b3422c67f1825
+    path: Assets/Scenes/Stage 13.unity
+    guid: e8111e7dfd94cc743be9e64aa0f91c2b
+  - enabled: 1
+    path: Assets/Scenes/Stage 14.unity
+    guid: bacb46ee48832e24a93682a09c51076a
+  - enabled: 1
+    path: Assets/Scenes/Stage 15.unity
+    guid: bc1ae00c0de7fef4d8146b536e1ffa9d
+  - enabled: 1
+    path: Assets/Scenes/Stage 16.unity
+    guid: 6e0879135f58d14499b7059973b85b78
+  - enabled: 1
+    path: Assets/Scenes/Stage 17.unity
+    guid: bba8c20eeb3df8e40b769f5c66e79d6f
+  - enabled: 1
+    path: Assets/Scenes/Stage 18.unity
+    guid: 1e3f793eac5a6b6488ae3900f3cd52a6
+  - enabled: 1
+    path: Assets/Scenes/Stage 19.unity
+    guid: 96f66a345b8131643930a5b27ad96290
+  - enabled: 1
+    path: Assets/Scenes/Stage 20.unity
+    guid: dbc2357df5267854b9ec97749543ba82
+  - enabled: 1
+    path: Assets/Scenes/Stage 21.unity
+    guid: 8939e9c01aa203547a62495f4a82609c
+  - enabled: 1
+    path: Assets/Scenes/Stage 22.unity
+    guid: ef05955246cd29d449a60e3aa37e1e8b
+  - enabled: 1
+    path: Assets/Scenes/Stage 23.unity
+    guid: 7b33b66e16be768458a9025e09806365
+  - enabled: 1
+    path: Assets/Scenes/Stage 24.unity
+    guid: f9b55f7f4a67a89438f935814d5c3fc6
+  - enabled: 1
+    path: Assets/Scenes/Game completion certificate.unity
+    guid: 9308f1dceb004934d8a769b4abd164e2
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 57f59bc273fdf4f40bda6af61beb0b22,
       type: 2}

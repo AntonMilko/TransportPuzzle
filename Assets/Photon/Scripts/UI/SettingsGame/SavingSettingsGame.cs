@@ -127,9 +127,6 @@ namespace TransportPuzzle.Settings
             {
                 Debug.Log("💾 Сохранение настроек...");
 
-                SettingBrightness.Instance?.SaveSettings();
-                Debug.Log($"✅ Яркость сохранена");
-
                 SettingSensitivity.Instance?.SaveSettings();
                 Debug.Log("✅ Чувствительность сохранена");
 

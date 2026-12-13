@@ -9,6 +9,12 @@ public class CallTeam : MonoBehaviourPunCallbacks
     [Tooltip("The TextMeshPro Input Field where the player types the team name.")]
     public TextMeshProUGUI teamNameText;
 
+    [Tooltip("The GameObject creating the room.")]
+    [SerializeField] GameObject createRoomMenu;
+
+    [Tooltip("The GameObject the room menu.")]
+    [SerializeField] GameObject roomMenu;
+
     [Header("Settings")]
     [Tooltip("The maximum number of players allowed in the team.")]
     public byte maxPlayers = 5;
@@ -19,6 +25,7 @@ public class CallTeam : MonoBehaviourPunCallbacks
     /// </summary>
     public void OnClickCallTeamButton()
     {
+        RoomOptions RO = new RoomOptions() { MaxPlayers = maxPlayers };
         // 1. Validate Input
         if (teamNameText == null || string.IsNullOrEmpty(teamNameText.text))
         {
@@ -30,34 +37,24 @@ public class CallTeam : MonoBehaviourPunCallbacks
 
         // 2. Attempt to join the room
         Debug.Log("Attempting to join team: " + roomName);
-        PhotonNetwork.JoinRoom(roomName);
-    }
-
-    /// <summary>
-    /// Resets (Clears) the text in the Input Field.
-    /// Call this from a 'Cancel' or 'Reset' button.
-    /// </summary>
-    public void ResetInputField()
-    {
-        if (teamNameText != null)
-        {
-            teamNameText.text = "";
-        }
+        PhotonNetwork.CreateRoom(roomName, RO);
+        createRoomMenu.SetActive(false);
+        roomMenu.SetActive(true);
     }
 
     // --- PUN CALLBACKS ---
 
-    public override void OnJoinedRoom()
+    public override void OnCreatedRoom()
     {
-        Debug.Log("Successfully joined team: " + PhotonNetwork.CurrentRoom.Name);
+        Debug.Log("Successfully created team: " + PhotonNetwork.CurrentRoom.Name);
 
         // Logic to load the game scene would go here
         // PhotonNetwork.LoadLevel("GameScene");
     }
 
-    public override void OnJoinRoomFailed(short returnCode, string message)
+    public override void OnCreateRoomFailed(short returnCode, string message)
     {
-        Debug.LogError("Failed to join team: " + message);
+        Debug.LogError("Failed to create team: " + message);
 
         // Optional: Automatically create the room if it doesn't exist?
         // PhotonNetwork.CreateRoom(roomName, new RoomOptions { MaxPlayers = maxPlayers });

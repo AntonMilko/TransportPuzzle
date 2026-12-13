@@ -1,11 +1,10 @@
 using UnityEngine;
 using Photon.Pun; // Required for PhotonNetwork
+using TMPro;
 
 public class RandomNickName : MonoBehaviour
 {
-    [Header("Settings")]
-    [Tooltip("If checked, a new name is generated every time the game starts (ignoring save).")]
-    public bool forceNewNameEveryTime = false;
+    [SerializeField] private TMP_Text StartMenutext;
 
     // The key used to save the name in PlayerPrefs
     private const string PLAYER_NICKNAME_KEY = "PlayerSavedNickname";
@@ -21,7 +20,7 @@ public class RandomNickName : MonoBehaviour
         string nickname;
 
         // 1. Check if we should load an existing name or generate a new one
-        if (PlayerPrefs.HasKey(PLAYER_NICKNAME_KEY) && !forceNewNameEveryTime)
+        if (PlayerPrefs.HasKey(PLAYER_NICKNAME_KEY))
         {
             // Load the existing nickname
             nickname = PlayerPrefs.GetString(PLAYER_NICKNAME_KEY);
@@ -33,7 +32,7 @@ public class RandomNickName : MonoBehaviour
             int randomID = Random.Range(0, 999999);
 
             // Convert to string and pad with zeros to ensure 6 digits (e.g., 5 becomes "000005")
-            nickname = randomID.ToString("D6");
+            nickname = "Player " + randomID.ToString("D6");
 
             // Save it to PlayerPrefs so it persists
             PlayerPrefs.SetString(PLAYER_NICKNAME_KEY, nickname);
@@ -41,6 +40,8 @@ public class RandomNickName : MonoBehaviour
 
             Debug.Log("Generated new Nickname: " + nickname);
         }
+
+        StartMenutext.text = "Игрок с Nickname: " + nickname + "\n Готов ли к предстоящим приключениям?";
 
         // 2. Apply the nickname to Photon Network
         if (PhotonNetwork.IsConnected)

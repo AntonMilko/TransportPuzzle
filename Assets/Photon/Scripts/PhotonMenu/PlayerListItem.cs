@@ -8,7 +8,6 @@ using TMPro;
 public class PlayerListItem : MonoBehaviourPunCallbacks
 {
     [SerializeField] TMP_Text playerNicknameText;
-    [SerializeField] public byte maxPlayers = 5;
 
     private Player _player;
 
@@ -24,10 +23,5 @@ public class PlayerListItem : MonoBehaviourPunCallbacks
         {
             Destroy(gameObject);
         }
-    }
-
-    public override void OnLeftRoom()
-    {
-        Destroy(gameObject);
     }
 }
