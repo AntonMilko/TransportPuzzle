@@ -106,13 +106,16 @@ namespace TransportPuzzle.Stage.StageData
         /// <summary>
         /// Загружает Утро текущего уровня (первая сцена).
         /// </summary>
-        public void LoadStage(int baseStageIndex)
+        public void LoadStage(int _currentBaseStageIndex)
         {
-            Debug.Log($"[LevelMenuManager] >>> LoadStage: Уровень {baseStageIndex + 1}");
+            Debug.Log($"[LevelMenuManager] >>> LoadStage: Уровень {_currentBaseStageIndex + 1}");
 
-            _currentBaseStageIndex = baseStageIndex;
+            PhotonNetwork.AutomaticallySyncScene = true;
 
-            LoadStage(baseStageIndex);
+            if (PhotonNetwork.IsMasterClient)
+            {
+                PhotonNetwork.LoadLevel(_currentBaseStageIndex + 1);
+            }
         }
 
         #endregion

@@ -11,7 +11,7 @@ public class TotalCompetition : MonoBehaviourPunCallbacks
     private void Start()
     {
         int resultRank = TitleOfTheRank._resultRankTitle.CompareTo("Новичок") >= 1 ? (int)TitleOfTheRank._resultRankTitle : 1;
-        int resultLevel = LevelNumber._resultLevelTitle.CompareTo(1) >= 1 ? (int)LevelNumber._resultLevelTitle : 1;
+        int resultLevel = LevelNumber._resultLevelTitle.CompareTo("1") >= 1 ? (int)LevelNumber._resultLevelTitle : 1;
         SetTotalCompetition(resultRank, resultLevel);
     }
 

@@ -20,76 +20,20 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     // Internal variables
     private int currentPartsPlaced = 0;
     private bool isConstructionComplete = false;
-    private bool isVehicleAssembledOnTheTime = false;
-    private bool quizPassed = false;
-    private readonly bool isTimeRanOut = false;
-
-    void Start()
-    {
-        // Ensure the Quiz Panel is hidden at start
-        if (quizPanel != null)
-        {
-            quizPanel.SetActive(false);
-        }
-
-        // Ensure Result Panel is hidden
-        if (endMenuPanel != null)
-        {
-            endMenuPanel.SetActive(false);
-        }
-    }
+    private bool isTimeRanOut = false;
 
     /// <summary>
     /// Call this method whenever a player places a correct part.
     /// This method is an RPC, so it can be called by any client.
-    /// </summary>
-    [PunRPC]
+    /// </summary>  
     public void AddPart()
     {
-        if (isConstructionComplete) return;
-
         currentPartsPlaced++;
 
         // Check if construction is finished
         if (currentPartsPlaced >= totalPartsRequired)
         {
-            CompleteConstruction();
-        }
-    }
-
-    /// <summary>
-    /// Handles the logic when construction is finished.
-    /// </summary>
-    private void CompleteConstruction()
-    {
-        isConstructionComplete = true;
-        Debug.Log("Construction Complete!");
-
-        // Scenario A: Time has NOT run out -> Show Quiz
-        if (!isVehicleAssembledOnTheTime)
-        {
-            ShowQuiz();
-        }
-        // Scenario B: Time ran out earlier -> Show End Menu
-        else if (isTimeRanOut)
-        {
-            ShowResults();
-        }
-        // Scenario C: Time has NOT run out after Quiz -> Show End Menu
-        else if (quizPassed)
-        {
-            ShowResults();
-        }
-    }
-
-    /// <summary>
-    /// Shows the Quiz Panel for everyone.
-    /// </summary>
-    private void ShowQuiz()
-    {
-        if (quizPanel != null)
-        {
-            photonView.RPC("RpcShowQuiz", RpcTarget.All);
+            RpcShowQuiz();
         }
     }
 
@@ -99,10 +43,9 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RpcShowQuiz()
     {
-        if (quizPanel != null)
-        {
-            quizPanel.SetActive(true);
-        }
+        currentPartsPlaced = totalPartsRequired;
+        isConstructionComplete = true;
+        quizPanel.SetActive(true);
     }
 
     /// <summary>
@@ -111,31 +54,9 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     /// </summary>
     public void OnTimeRanOut()
     {
-        if (!isVehicleAssembledOnTheTime)
+        if (!isConstructionComplete)
         {
-            isVehicleAssembledOnTheTime = true;
-            Debug.Log("Time Ran Out!");
-
-            // Immediately show the End Menu (end Menu Panel)
-            ShowResults();
-        }
-    }
-
-    /// <summary>
-    /// Hides the quiz and shows the End Menu (end Menu Panel).
-    /// </summary>
-    private void ShowResults()
-    {
-        // Hide Quiz if it's open
-        if (quizPanel != null)
-        {
-            quizPanel.SetActive(false);
-        }
-
-        // Show End Menu
-        if (endMenuPanel != null)
-        {
-            photonView.RPC("RpcShowResults", RpcTarget.All);
+            RpcShowResults();
         }
     }
 
@@ -145,38 +66,7 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RpcShowResults()
     {
-        if (endMenuPanel != null)
-        {
-            endMenuPanel.SetActive(true);
-        }
-    }
-
-    /// <summary>
-    /// Call this when the Quiz is finished successfully.
-    /// </summary>
-    public void OnQuizPassed()
-    {
-        quizPassed = true;
-        Debug.Log("Quiz Passed.");
-
-        // Requirement: Even if assembled on time, passing quiz leads to End Menu
-        ShowResults();
-    }
-
-    // Optional: Reset for a new round
-    [PunRPC]
-    public void ResetProgress()
-    {
-        currentPartsPlaced = 0;
-        isConstructionComplete = false;
-        isVehicleAssembledOnTheTime = false;
-        quizPassed = false;
-        if (quizPanel != null) quizPanel.SetActive(false);
-        if (endMenuPanel != null) endMenuPanel.SetActive(false);
-    }
-
-    internal static void Instance(string v, RpcTarget allBuffered)
-    {
-        throw new NotImplementedException();
+        isTimeRanOut = true;
+        endMenuPanel.SetActive(true);
     }
 }

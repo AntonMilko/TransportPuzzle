@@ -90,7 +90,7 @@ EditorBuildSettings:
       type: 2}
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f,
       type: 2}
-    com.unity.input.settings: {fileID: 11400000, guid: 35ae06d7a61d0404fa887f1d8826d229,
+    com.unity.input.settings: {fileID: 11400000, guid: f935cd93f8e76634cb93fe22be2b8ad3,
       type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: f9b7d3bb647c0bd4d927adcb5957a292,
       type: 3}

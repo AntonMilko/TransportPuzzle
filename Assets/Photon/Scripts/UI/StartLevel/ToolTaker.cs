@@ -4,62 +4,37 @@ using UnityEngine;
 
 public class ToolTaker : MonoBehaviour
 {
-    public bool isToolTaken = false;
+    public bool isToolTaken => tool != null;
     public GameObject tool;
+    private GameObject toolHolder;
 
-    private void Update()
+    private void Start()
     {
-        // Авто-сброс, если потерян
-        if (tool == null)
-        {
-            isToolTaken = false;
-        }
+        toolHolder = GameObject.Find("Tools Object");
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        // Не берём, если уже есть
+        Debug.Log($"ToolTaker: OnTriggerEnter2D with {other.gameObject.name}");
+        
         if (isToolTaken) return;
 
-        // Только объекты с тегом Tool
         if (other.CompareTag("Tool"))
         {
             tool = other.gameObject;
-            if (tool == null) return;
 
-            isToolTaken = true;
-
-            // Перемещаем инструмент к игроку
-            tool.transform.SetParent(this.transform);
-            tool.transform.localPosition = Vector3.up * 0.5f; // над головой
+            tool.transform.SetParent(transform);
+            tool.transform.localPosition = Vector3.up * 0.5f;
             tool.transform.localRotation = Quaternion.identity;
-
-            Rigidbody rb = tool.GetComponent<Rigidbody>();
-            if (rb != null)
-            {
-                rb.isKinematic = true;
-            }
         }
     }
+
     public void DropTool()
     {
         if (tool == null) return;
 
-        Rigidbody rb = tool.GetComponent<Rigidbody>();
-        if (rb != null) rb.isKinematic = false;
-
-        tool.transform.SetParent(null);
+        tool.transform.SetParent(toolHolder.transform);
+        tool.transform.position = toolHolder.transform.position;
         tool = null;
-        isToolTaken = false;
     }
-    //public void DropTool()
-    //{
-    //    if (tool == null) return;
-
-    //    // Освобождаем инструмент
-    //    tool.transform.SetParent(null);
-    //    tool.GetComponent<Rigidbody>().isKinematic = false;
-    //    tool = null;
-    //    isToolTaken = false;
-    //}
 }

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
-using TransportPuzzle.Settings;
 using TransportPuzzle.Stage.StageData;
 
 public static class SaveManager

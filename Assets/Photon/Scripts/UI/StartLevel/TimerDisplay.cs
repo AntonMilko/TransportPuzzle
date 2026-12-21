@@ -30,9 +30,6 @@ public class TimerDisplay : MonoBehaviour
     [Tooltip("Меню конца игры (показывается когда время вышло)")]
     [SerializeField] private GameObject endMenu;
 
-    [Tooltip("Меню конца игры (показывается когда собрано вовремя, но квестовый режим Историк транспорта пройден)")]
-    [SerializeField] private GameObject endMenu2;
-
     [Header("Colors")]
     [Tooltip("Безопасное время (спокойствие) - белый")]
     [SerializeField] private Color safeColor = Color.white;
@@ -49,8 +46,6 @@ public class TimerDisplay : MonoBehaviour
     [Tooltip("Время вышло (провал) - чёрный")]
     [SerializeField] private Color timeUpColor = Color.black;
 
-    private Color currentColor;
-
     #endregion
 
     #region Global time state
@@ -61,7 +56,7 @@ public class TimerDisplay : MonoBehaviour
     public static float time { get; private set; }
     
     /// <summary>
-    /// Общее время на уровне сложности.
+    /// Общее время.
     /// </summary>
     public static float totalTime { get; private set; }
 
@@ -103,13 +98,11 @@ public class TimerDisplay : MonoBehaviour
     /// </summary>
     public void Awake()
     {
-        TimerColorThreshold();
         isRunning = true;
         isFinished = false;
-        if (isRunning)
-        {
-            time = 0f;
-        }
+        isFailed = false;
+        time = 0f;
+        totalTime = 240f;
     }
 
     /// <summary>
@@ -128,29 +121,12 @@ public class TimerDisplay : MonoBehaviour
             TimeUp();
 
         if (isFinished)
-            OnIsFinished();
+            transportHistorianQuestMode.SetActive(true);
     }
 
     #endregion
 
     #region Timer Logic
-
-    /// <summary>
-    /// Вызывается когда таймер завершён.
-    /// </summary>
-    public void OnIsFinished()
-    {
-        if (isFinished)
-        {
-            ShowTransportHistorianQuestMode();
-        }
-        else
-        {
-            ShowEndMenu();
-        }
-
-        Debug.Log("Собрано вовремя");
-    }
 
     /// <summary>
     /// Вызывается когда время вышло.
@@ -160,94 +136,12 @@ public class TimerDisplay : MonoBehaviour
         Debug.Log("Время вышло! Обновляем цвет на чёрный");
         isRunning = false;
         isFailed = true;
-        ShowEndMenu();
-    }
-
-    /// <summary>
-    /// Показывает меню конца игры.
-    /// </summary>
-    private void ShowEndMenu()
-    {
-        if (isRunning)
-        {
-            endMenu.SetActive(false);
-            Debug.Log("EndMenu не показан во время прохождения этапа");
-        }
-
-        else if (isFinished)
-        {
-            endMenu2.SetActive(true);
-            Debug.Log("EndMenu2 показан после успешного прохождения этапа, но квестовый режим историк транспорта пройден");
-        }
-
-        else if (time >= totalTime)
-        {
-            endMenu.SetActive(true);
-            Debug.Log("EndMenu показан после провального прохождения этапа");
-        }
-
-        else
-        {
-            endMenu.SetActive(false);
-            Debug.Log("EndMenu не показан во время прохождения этапа");
-        }
-    }
-
-    /// <summary>
-    /// Показывает меню квестового режима "Историк транспорта".
-    /// </summary>
-    private void ShowTransportHistorianQuestMode()
-    {
-        if (isRunning)
-        {
-            transportHistorianQuestMode.SetActive(false);
-            Debug.Log("TransportHistorianQuestMode не показан во время прохождения этапа");
-        }
-
-        else if (isFinished)
-        {
-            transportHistorianQuestMode.SetActive(true);
-            Debug.Log("TransportHistorianQuestMode показан после успешного прохождения этапа");
-        }
-
-        else if (time >= totalTime)
-        {
-            endMenu.SetActive(true);
-            Debug.Log("EndMenu показан после провального прохождения этапа");
-        }
-
-        else
-        {
-            endMenu.SetActive(false);
-            Debug.Log("EndMenu не показан во время прохождения этапа");
-        }
+        endMenu.SetActive(true);
     }
 
     #endregion
 
     #region UI Update
-
-    private void TimerColorThreshold()
-    {
-        switch (time)
-        {
-            case < 30f:
-                currentColor = safeColor;
-                break;
-            case < 60f:
-                currentColor = warningColor;
-                break;
-            case < 120f:
-                currentColor = dangerColor;
-                break;
-            case < 240f:
-                currentColor = lastChanceColor;
-                break;
-            default:
-                currentColor = timeUpColor;
-                break;
-        }
-    }
 
     /// <summary>
     /// Обновляет цвет таймера в зависимости от ПРОШЕДШЕГО времени.
@@ -287,7 +181,7 @@ public class TimerDisplay : MonoBehaviour
     #region Utilities
 
     /// <summary>
-    /// Форматирует время в MM:SS:ms (минуты:секунды:миллисекунды).
+    /// Форматирует время в MM:SS (минуты:секунды).
     /// </summary>
     private static string FormatTime(float time)
     {

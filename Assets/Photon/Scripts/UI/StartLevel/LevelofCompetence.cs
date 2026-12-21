@@ -17,7 +17,7 @@ public class LevelOfCompetence : MonoBehaviourPun
     public TextMeshProUGUI rankText;
 
     // Internal variable to track the last known rank to avoid unnecessary UI updates
-    private string currentRankTitle = "Новичок";
+    private string currentRankTitle = "РќРѕРІРёС‡РѕРє";
     internal int[] testScore;
 
     void Start()
@@ -98,7 +98,7 @@ public class LevelOfCompetence : MonoBehaviourPun
         // 1. Update Level Text
         if (levelText != null)
         {
-            levelText.text = "Level: " + currentLevel.ToString("F1");
+            levelText.text = $"{currentRankTitle}: " + currentLevel.ToString("F1");
         }
 
         // 2. Determine and Update Rank Title
@@ -111,7 +111,7 @@ public class LevelOfCompetence : MonoBehaviourPun
 
             if (rankText != null)
             {
-                rankText.text = "Rank: " + currentRankTitle;
+                rankText.text = $"{newRank}: " + currentRankTitle.AsMemory();
             }
         }
     }
@@ -122,43 +122,43 @@ public class LevelOfCompetence : MonoBehaviourPun
     private string DetermineRankTitle(float level)
     {
         // --- POSITIVE PROGRESSION ---
-        if (level >= 24)
+        if (level >= 25)
         {
-            return "Мастер";
+            return "РњР°СЃС‚РµСЂ";
         }
-        else if (level >= 18)
+        else if (level >= 19)
         {
-            return "Профессор";
+            return "РџСЂРѕС„РµСЃСЃРѕСЂ";
         }
-        else if (level >= 12)
+        else if (level >= 13)
         {
-            return "Учёный";
+            return "РЈС‡С‘РЅС‹Р№";
         }
-        else if (level >= 6)
+        else if (level >= 7)
         {
-            return "Профессионал";
+            return "РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»";
         }
         // --- NEGATIVE REGRESSION ---
         else if (level <= -23)
         {
-            return "Неудачник";
+            return "РџР°РґР°РІР°РЅ";
         }
         else if (level <= -17)
         {
-            return "Дворник";
+            return "РЎС‚СѓРґРµРЅС‚";
         }
         else if (level <= -11)
         {
-            return "Уборщик";
+            return "РЈС‡РµРЅРёРє";
         }
         else if (level <= -5)
         {
-            return "Охранник";
+            return "Р®РЅР»РёРЅРі";
         }
         else
         {
-            // Levels between -5 and 6 (exclusive) remain "Novice"
-            return "Новичок";
+            // Levels between -5 and 7 (exclusive) remain "РќРѕРІРёС‡РѕРє"
+            return "РќРѕРІРёС‡РѕРє";
         }
     }
 
