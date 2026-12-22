@@ -919,7 +919,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1167, y: 835}
+  m_SizeDelta: {x: 1268, y: 835}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4278048949628172108
 CanvasRenderer:
@@ -2785,7 +2785,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 220.69997, y: 196.10005}
+  m_AnchoredPosition: {x: 235.7, y: 196.10005}
   m_SizeDelta: {x: 98.7588, y: 89.4124}
   m_Pivot: {x: 0.49999925, y: 0.5}
 --- !u!222 &6282884350005674099
@@ -3516,7 +3516,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 297.7, y: 178.94194}
+  m_AnchoredPosition: {x: 297.7, y: 178.9356}
   m_SizeDelta: {x: 454.7176, y: 46.2939}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6161944831167060057
@@ -3698,7 +3698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 117.79996, y: 196.10005}
+  m_AnchoredPosition: {x: 132.8, y: 196.10005}
   m_SizeDelta: {x: 98.7588, y: 89.4124}
   m_Pivot: {x: 0.49999925, y: 0.5}
 --- !u!222 &6744345053063469840
@@ -4589,8 +4589,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300.1405, y: 233.61969}
-  m_SizeDelta: {x: 229.1569, y: 80.596}
+  m_AnchoredPosition: {x: -352.693, y: 200.4}
+  m_SizeDelta: {x: 146.5789, y: 80.596}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &896014642781236397
 CanvasRenderer:
@@ -4686,7 +4686,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0.2564924, w: -1.8653547}
+  m_margin: {x: 0, y: 0, z: 0.2564924, w: -0.011835124}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4707,7 +4707,6 @@ MonoBehaviour:
   timerText: {fileID: 3053682048181220357}
   transportHistorianQuestMode: {fileID: 1471201968626316146}
   endMenu: {fileID: 2398793082068096425}
-  endMenu2: {fileID: 2398793082068096425}
   safeColor: {r: 1, g: 1, b: 1, a: 1}
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   dangerColor: {r: 1, g: 0, b: 0, a: 1}
@@ -6937,7 +6936,7 @@ MonoBehaviour:
   starImage3: {fileID: 2385188832713446944}
   yellowColor: {r: 1, g: 1, b: 0, a: 1}
   blackColor: {r: 0, g: 0, b: 0, a: 1}
-  blinkSpeed: 10
+  blinkSpeed: 0.5
 --- !u!1 &8075555706095213845
 GameObject:
   m_ObjectHideFlags: 0
@@ -7060,8 +7059,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -297, y: 165}
-  m_SizeDelta: {x: 569.734, y: 87.8858}
+  m_AnchoredPosition: {x: -329.3151, y: 131.2}
+  m_SizeDelta: {x: 426.9768, y: 87.8858}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6501075161443967799
 CanvasRenderer:
@@ -7091,7 +7090,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041D\u043E\u0432\u0438\u0447\u043E\u043A: 1"
+  m_text: "\u041D\u043E\u0432\u0438\u0447\u043E\u043A: 1,0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7157,7 +7156,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 2.492157, w: -0.15020752}
+  m_margin: {x: 0, y: 0, z: -0.40527347, w: -0.15020752}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -7462,7 +7461,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 16.6, y: 196.1}
+  m_AnchoredPosition: {x: 31.6, y: 196.1}
   m_SizeDelta: {x: 98.7588, y: 89.4124}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6557672041545640298

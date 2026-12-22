@@ -1451,6 +1451,8 @@ MonoBehaviour:
   - {fileID: 3559466962920177932}
   PiecePrefab: {fileID: 5542606374768188723, guid: 33ef2987aec362b49baea84f73145a4e,
     type: 3}
+  SpawnPoint: {fileID: 8576500633641296407, guid: 05db81d2da48af149bacb80366024d9b,
+    type: 3}
 --- !u!1 &3533470705629212660
 GameObject:
   m_ObjectHideFlags: 0
