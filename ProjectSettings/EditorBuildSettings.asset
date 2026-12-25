@@ -92,7 +92,7 @@ EditorBuildSettings:
       type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: f935cd93f8e76634cb93fe22be2b8ad3,
       type: 2}
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: f9b7d3bb647c0bd4d927adcb5957a292,
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 26cf7c45e940c444886cdc12884a93ca,
       type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 66517b66ecc1ed0449a1d60a6a3db202,
       type: 2}

@@ -150,4 +150,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76ace8d8ceea7a7479ebbbb58ef7ba71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerListItem
-  playerNicknameText: {fileID: 8468701140829426853}
+  playerNameText: {fileID: 8468701140829426853}

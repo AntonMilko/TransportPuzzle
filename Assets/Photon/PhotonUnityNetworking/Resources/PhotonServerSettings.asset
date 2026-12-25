@@ -67,6 +67,17 @@ MonoBehaviour:
   - RpcUpdateStars
   - RpcSetToolsActive
   - RpcShowResults
+  - SetUp
+  - OnSetUp
+  - Pause
+  - OnTimeRanOut
+  - SceneConstruction
+  - SetToolsActive
+  - WaitForPhotonRoom
+  - Start
+  - DropTool
+  - OnTriggerEnter2D
+  - DropPiece
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

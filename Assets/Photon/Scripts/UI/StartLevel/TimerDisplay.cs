@@ -30,6 +30,9 @@ public class TimerDisplay : MonoBehaviour
     [Tooltip("Меню конца игры (показывается когда время вышло)")]
     [SerializeField] private GameObject endMenu;
 
+    [Tooltip("Меню паузы")]
+    [SerializeField] private GameObject pauseMenu;
+
     [Header("Colors")]
     [Tooltip("Безопасное время (спокойствие) - белый")]
     [SerializeField] private Color safeColor = Color.white;
@@ -65,15 +68,27 @@ public class TimerDisplay : MonoBehaviour
     /// </summary>
     public static bool isFinished { get; private set; }
     
+    private static bool _isRunning;
+
     /// <summary>
     /// Флаг: запущен ли таймер.
     /// </summary>
-    public static bool isRunning { get; private set; }
+    public static bool isRunning
+    {
+        get => _isRunning;
+        set
+        {
+            _isRunning = value;
+            instance.pauseMenu.SetActive(!value);
+        }
+    }
 
     /// <summary>
     /// Состояние провала уровня.
     /// </summary>
     public static bool isFailed { get; private set; }
+
+    public static TimerDisplay instance;
 
     #endregion
 
@@ -98,6 +113,7 @@ public class TimerDisplay : MonoBehaviour
     /// </summary>
     public void Awake()
     {
+        instance = this;
         isRunning = true;
         isFinished = false;
         isFailed = false;

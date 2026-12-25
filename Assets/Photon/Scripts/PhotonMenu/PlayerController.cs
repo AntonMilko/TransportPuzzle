@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 using Photon.Pun;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody;
     [SerializeField] private float _speed = 2f;
     [SerializeField] private float _jumpSpeed = 5f;
-    private bool isPaused;
 
     private PhotonView photonView;
     private InputAction _horizontalAction;
@@ -28,13 +28,17 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
 
         if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
         {
-            Pause();
+            photonView.RPC("Pause", RpcTarget.All);
         }
 
-        if (isPaused)
+        if (!TimerDisplay.isRunning)
         {
             return;
         }
@@ -74,13 +78,27 @@ public class PlayerController : MonoBehaviour
         _rigidbody.linearVelocity += new Vector2(0, _jumpSpeed);
     }
 
-    private void Pause()
+    [PunRPC]
+    public void Pause()
     {
         if (photonView == null || !photonView.IsMine) return;
 
-        isPaused = !isPaused;
+        TimerDisplay.isRunning = !TimerDisplay.isRunning;
 
         // Implement pause functionality here
         Debug.Log("Game Paused");
+    }
+
+    public void SetUp(string name, int colorNumber)
+    {
+        photonView.RPC("OnSetUp", RpcTarget.All, name, colorNumber);
+    }
+
+    [PunRPC]
+    public void OnSetUp(string name, int colorNumber)
+    {
+        GetComponentInChildren<TMP_Text>().text = name;
+        GetComponentInChildren<SpriteRenderer>().color = PlayerManager.PlayerColors[colorNumber];
+        PlayerManager.colorNumbers.Remove(colorNumber);
     }
 }

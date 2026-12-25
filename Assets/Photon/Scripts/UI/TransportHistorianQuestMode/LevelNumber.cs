@@ -2,7 +2,7 @@ using UnityEngine;
 using Photon.Pun; // Required for PUN
 using TMPro;      // Required for TextMeshPro
 
-public class LevelNumber : MonoBehaviourPun
+public class LevelNumber : MonoBehaviourPunCallbacks
 {
     [Header("Stats")]
     [Tooltip("The current competence level of the player.")]

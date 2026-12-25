@@ -4707,6 +4707,7 @@ MonoBehaviour:
   timerText: {fileID: 3053682048181220357}
   transportHistorianQuestMode: {fileID: 1471201968626316146}
   endMenu: {fileID: 2398793082068096425}
+  pauseMenu: {fileID: 8836798972289512255}
   safeColor: {r: 1, g: 1, b: 1, a: 1}
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   dangerColor: {r: 1, g: 0, b: 0, a: 1}

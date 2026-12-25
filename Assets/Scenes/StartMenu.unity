@@ -9477,7 +9477,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 613624684}
-  - component: {fileID: 613624683}
   - component: {fileID: 613624682}
   m_Layer: 0
   m_Name: RoomManager
@@ -9508,18 +9507,6 @@ MonoBehaviour:
   sceneViewId: 999
   InstantiationId: 0
   isRuntimeInstantiated: 0
---- !u!114 &613624683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 613624681}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e4fb687c8ef85d4d90a7714bdb923b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &613624684
 Transform:
   m_ObjectHideFlags: 0
@@ -14062,7 +14049,6 @@ GameObject:
   - component: {fileID: 878039473}
   - component: {fileID: 878039472}
   - component: {fileID: 878039471}
-  - component: {fileID: 878039470}
   - component: {fileID: 878039475}
   m_Layer: 5
   m_Name: MainMenuUI
@@ -14071,18 +14057,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &878039470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 878039469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04ce7bcab24814f4bad55a11d37b32a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &878039471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24000,6 +23974,19 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 1
+      - m_Target: {fileID: 6378195795412141736, guid: fa60b81ce5a3c6d468295d8c36a52c86,
+          type: 3}
+        m_TargetAssemblyTypeName: PlayerListItem, Assembly-CSharp
+        m_MethodName: LeaveRoomButton
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

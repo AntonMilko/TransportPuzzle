@@ -4,7 +4,8 @@ using UnityEngine;
 public class PieceTaker : MonoBehaviourPun
 {
     public bool isPieceTaken => piece != null;
-    public GameObject piece;
+    [HideInInspector] public GameObject piece;
+    [HideInInspector] private GameObject pieceHolder;
     public ToolTaker toolTaker;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -16,5 +17,15 @@ public class PieceTaker : MonoBehaviourPun
             piece.transform.SetParent(transform);
             piece.transform.localPosition = Vector3.zero;
         }
+    }
+
+    [PunRPC]
+    public void DropPiece()
+    {
+        if (piece == null) return;
+
+        piece.transform.SetParent(pieceHolder.transform);
+        piece.transform.position = pieceHolder.transform.position;
+        piece = null;
     }
 }

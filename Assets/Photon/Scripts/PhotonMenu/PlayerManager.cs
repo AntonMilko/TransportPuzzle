@@ -1,26 +1,23 @@
-using System.Collections;
 using System.Collections.Generic;
 using Photon.Pun;
 using UnityEngine;
-using System.IO;
-using UnityEngine.UIElements;
 
 public class PlayerManager : MonoBehaviour
 {
-    private GameObject Player;
-    private PhotonView _photonView;
+    [SerializeField] private PlayerController playerPrefab;
+    [SerializeField] private List <Color> playerColors;
+    public static List <Color> PlayerColors;
+    public static List <int> colorNumbers = new List<int>();
 
-    private void Start()
+    void Start()
     {
-        _photonView = GetComponent<PhotonView>();
-        if (_photonView.IsMine)
+        for (int i = 0; i < playerColors.Count; i++)
         {
-            CreateController();
+            colorNumbers.Add(i);
         }
-    }
 
-    private void CreateController()
-    {
-        Player = PhotonNetwork.Instantiate("PlayerPrefab", new Vector3 (79f, 38f, 0f), Quaternion.identity);
+        PlayerColors = playerColors;
+        PlayerController player = PhotonNetwork.Instantiate(playerPrefab.name, transform.position, transform.rotation).GetComponent<PlayerController>();
+        player.SetUp(PhotonNetwork.LocalPlayer.NickName, Random.Range(0, colorNumbers.Count));
     }
 }

@@ -44,4 +44,22 @@ public class ListOfPlayers : MonoBehaviourPunCallbacks
         StartGameButton.SetActive(PhotonNetwork.IsMasterClient);
         ChoseLevelButton.SetActive(PhotonNetwork.IsMasterClient);
     }
+
+    public override void OnLeftRoom()
+    {
+        // Удаляем все старые плашки игроков из списка
+        foreach (Transform child in transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        TeamName.text = "";
+        // Здесь также можно переключить UI-панель обратно на главное меню
+    }
+
+    // Метод для привязки к UI-кнопке "Выйти из комнаты"
+    public void LeaveRoom()
+    {
+        PhotonNetwork.LeaveRoom();
+    }
 }

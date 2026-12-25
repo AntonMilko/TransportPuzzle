@@ -81,7 +81,6 @@ public class ToolsManager : MonoBehaviourPunCallbacks
     /// <summary>
     /// RPC to show/hide the Quiz Panel on all clients.
     /// </summary>
-    [PunRPC]
     private void RpcShowQuiz(bool show)
     {
         if (quizPanel != null)
@@ -93,7 +92,6 @@ public class ToolsManager : MonoBehaviourPunCallbacks
     /// <summary>
     /// RPC to show/hide the End Menu on all clients.
     /// </summary>
-    [PunRPC]
     private void RpcShowEndMenu(bool show)
     {
         if (endMenuPanel != null)

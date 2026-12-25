@@ -42,6 +42,9 @@ public class ConstructionChecker : MonoBehaviourPun
 
         // 💡 Сброс ссылки на tool у игрока (разрешает взять следующий)
         toolTaker.DropTool();
+
+        // 💡 Сброс ссылки на spare part у игрока (разрешает взять следующий)
+        pieceTaker.DropPiece();
     }
 
     void Transparency(SpriteRenderer sr, float alpha)

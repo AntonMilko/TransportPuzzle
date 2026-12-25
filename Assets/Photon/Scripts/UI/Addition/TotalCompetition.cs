@@ -1,6 +1,4 @@
 using TMPro;
-using System.Linq;
-using TransportPuzzle.Stage.StageData;
 using Photon.Pun;
 using UnityEngine;
 

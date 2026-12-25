@@ -20,12 +20,12 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     // Internal variables
     private int currentPartsPlaced = 0;
     private bool isConstructionComplete = false;
-    private bool isTimeRanOut = false;
+    private bool isTimeRanOut;
 
     /// <summary>
     /// Call this method whenever a player places a correct part.
     /// This method is an RPC, so it can be called by any client.
-    /// </summary>  
+    /// </summary> 
     public void AddPart()
     {
         currentPartsPlaced++;
@@ -40,7 +40,6 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     /// <summary>
     /// RPC to show the quiz panel on all clients.
     /// </summary>
-    [PunRPC]
     private void RpcShowQuiz()
     {
         currentPartsPlaced = totalPartsRequired;
@@ -63,7 +62,6 @@ public class ConstructionProgress : MonoBehaviourPunCallbacks
     /// <summary>
     /// RPC to show the end menu panel on all clients.
     /// </summary>
-    [PunRPC]
     private void RpcShowResults()
     {
         isTimeRanOut = true;

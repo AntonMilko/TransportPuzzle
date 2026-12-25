@@ -4710,6 +4710,7 @@ MonoBehaviour:
   timerText: {fileID: 3053682048181220357}
   transportHistorianQuestMode: {fileID: 1471201968626316146}
   endMenu: {fileID: 2398793082068096425}
+  pauseMenu: {fileID: 8836798972289512255}
   safeColor: {r: 1, g: 1, b: 1, a: 1}
   warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   dangerColor: {r: 1, g: 0, b: 0, a: 1}
@@ -4837,7 +4838,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 9180188979162690514}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6090093414573674192}
+        m_TargetAssemblyTypeName: TransportPuzzle.Samples.Runtime.ChangeScene, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
 --- !u!114 &6090093414573674192
 MonoBehaviour:
   m_ObjectHideFlags: 0
