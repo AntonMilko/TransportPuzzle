@@ -1,21 +1,57 @@
 using Photon.Pun;
 using UnityEngine;
 
-public class PieceTaker : MonoBehaviourPun
+public class PieceTaker : MonoBehaviour
 {
     public bool isPieceTaken => piece != null;
     [HideInInspector] public GameObject piece;
     [HideInInspector] private GameObject pieceHolder;
     public ToolTaker toolTaker;
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private PhotonView photonView;
+
+    private void Start()
     {
-        if (collision.CompareTag("Piece") && !isPieceTaken && toolTaker.isToolTaken)
+        photonView = GetComponent<PhotonView>();
+        pieceHolder = GameObject.Find("Tools Object");
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!photonView.IsMine)
+            return;
+
+        if (isPieceTaken)
+            return;
+
+            Debug.Log(other.transform.parent.name);
+        if (other.transform.parent == pieceHolder)
         {
-            piece = collision.gameObject;
+            Debug.Log($"ToolTaker: tool collided {other.gameObject.name}");
+            for(int i = 0; i < pieceHolder.transform.childCount; i++)
+                if (pieceHolder.transform.GetChild(i) == other.transform)
+                {
+                    Debug.Log($"ToolTaker: tool selected {other.gameObject.name}");
+                    photonView.RPC("TakeTool", RpcTarget.All, i);
+                    return;
+                }
+        }
+    }
+
+    [PunRPC]
+    public void TakePiece(int pieceN)
+    {
+        GameObject piece = pieceHolder.transform.GetChild(pieceN).gameObject;
+
+        Debug.Log($"PieceTaker: IsPieceTaken is false, so setting piece to {piece.name}");
+
+        if (piece.CompareTag("Piece"))
+        {
+            Debug.Log($"PieceTaker: Piece is set to {piece.name}");
 
             piece.transform.SetParent(transform);
-            piece.transform.localPosition = Vector3.zero;
+            piece.transform.localPosition = Vector3.up * 0.5f;
+            piece.transform.localRotation = Quaternion.identity;
         }
     }
 

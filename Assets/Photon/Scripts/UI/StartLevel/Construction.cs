@@ -10,9 +10,9 @@ public class Construction : MonoBehaviourPunCallbacks
 {
     public GameObject[] LevelGameObject;
     public GameObject PiecePrefab;
+    [SerializeField] private Transform SpawnPoint;
 
     private string activeScene;
-    [SerializeField] private Transform SpawnPoint;
 
     void Start()
     {

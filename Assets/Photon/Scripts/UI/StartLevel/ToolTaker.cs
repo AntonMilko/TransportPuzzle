@@ -7,24 +7,45 @@ public class ToolTaker : MonoBehaviour
     [HideInInspector] public GameObject tool;
     [HideInInspector] private GameObject toolHolder;
 
+    private PhotonView photonView;
+
     private void Start()
     {
+        photonView = GetComponent<PhotonView>();
         toolHolder = GameObject.Find("Tools Object");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"ToolTaker: OnTriggerEnter2D with {other.gameObject.name}");
-        
-        if (isToolTaken) return;
+        if (!photonView.IsMine)
+            return;
 
-        Debug.Log($"ToolTaker: IsToolTaken is false, so setting tool to {other.gameObject.name}");
+        if (isToolTaken)
+            return;
 
-        if (other.CompareTag("Tool"))
+        if (other.transform.parent == toolHolder)
         {
-            tool = other.gameObject;
+            Debug.Log($"ToolTaker: tool collided {other.gameObject.name}");
+            for(int i = 0; i < toolHolder.transform.childCount; i++)
+                if (toolHolder.transform.GetChild(i) == other.transform)
+                {
+                    Debug.Log($"ToolTaker: tool selected {other.gameObject.name}");
+                    photonView.RPC("TakeTool", RpcTarget.All, i);
+                    return;
+                }
+        }
+    }
 
-            Debug.Log($"ToolTaker: Tool is set to {other.gameObject.name}");
+    [PunRPC]
+    public void TakeTool(int toolN)
+    {
+        GameObject tool = toolHolder.transform.GetChild(toolN).gameObject;
+
+        Debug.Log($"ToolTaker: IsToolTaken is false, so setting tool to {tool.name}");
+
+        if (tool.CompareTag("Tool"))
+        {
+            Debug.Log($"ToolTaker: Tool is set to {tool.name}");
 
             tool.transform.SetParent(transform);
             tool.transform.localPosition = Vector3.up * 0.5f;
