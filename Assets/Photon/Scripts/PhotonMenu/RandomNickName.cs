@@ -32,7 +32,7 @@ public class RandomNickName : MonoBehaviour
             int randomID = Random.Range(0, 999999);
 
             // Convert to string and pad with zeros to ensure 6 digits (e.g., 5 becomes "000005")
-            nickname = "Player " + randomID.ToString("D6");
+            nickname = " " + randomID.ToString("D6");
 
             // Save it to PlayerPrefs so it persists
             PlayerPrefs.SetString(PLAYER_NICKNAME_KEY, nickname);

@@ -22,8 +22,10 @@ public class ToolTaker : MonoBehaviour
 
         if (isToolTaken)
             return;
+            
+        Debug.Log(other.transform.parent.name);
 
-        if (other.transform.parent == toolHolder)
+        if (other.gameObject.tag == "Tool")
         {
             Debug.Log($"ToolTaker: tool collided {other.gameObject.name}");
             for(int i = 0; i < toolHolder.transform.childCount; i++)
@@ -39,14 +41,13 @@ public class ToolTaker : MonoBehaviour
     [PunRPC]
     public void TakeTool(int toolN)
     {
-        GameObject tool = toolHolder.transform.GetChild(toolN).gameObject;
+        tool = toolHolder.transform.GetChild(toolN).gameObject;
 
         Debug.Log($"ToolTaker: IsToolTaken is false, so setting tool to {tool.name}");
 
         if (tool.CompareTag("Tool"))
         {
             Debug.Log($"ToolTaker: Tool is set to {tool.name}");
-
             tool.transform.SetParent(transform);
             tool.transform.localPosition = Vector3.up * 0.5f;
             tool.transform.localRotation = Quaternion.identity;
@@ -54,12 +55,18 @@ public class ToolTaker : MonoBehaviour
     }
 
     [PunRPC]
-    public void DropTool()
+    public void _dropTool()
     {
+        Debug.Log($"ToolTaker: Dropping tool {tool?.name ?? "null"}");
         if (tool == null) return;
-
+        Debug.Log($"ToolTaker: Dropping tool {tool.name}");
         tool.transform.SetParent(toolHolder.transform);
         tool.transform.position = toolHolder.transform.position;
         tool = null;
+    }
+
+    public void DropTool()
+    {
+        photonView.RPC("_dropTool", RpcTarget.All);
     }
 }

@@ -13,7 +13,7 @@ public class PieceTaker : MonoBehaviour
     private void Start()
     {
         photonView = GetComponent<PhotonView>();
-        pieceHolder = GameObject.Find("Tools Object");
+        pieceHolder = GameObject.Find("Spare Parts");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -24,15 +24,14 @@ public class PieceTaker : MonoBehaviour
         if (isPieceTaken)
             return;
 
-            Debug.Log(other.transform.parent.name);
-        if (other.transform.parent == pieceHolder)
+        if (other.gameObject.tag == "Piece")
         {
-            Debug.Log($"ToolTaker: tool collided {other.gameObject.name}");
+            Debug.Log($"PieceTaker: piece collided {other.gameObject.name}");
             for(int i = 0; i < pieceHolder.transform.childCount; i++)
                 if (pieceHolder.transform.GetChild(i) == other.transform)
                 {
-                    Debug.Log($"ToolTaker: tool selected {other.gameObject.name}");
-                    photonView.RPC("TakeTool", RpcTarget.All, i);
+                    Debug.Log($"PieceTaker: piece selected {other.gameObject.name}");
+                    photonView.RPC("TakePiece", RpcTarget.All, i);
                     return;
                 }
         }
@@ -41,14 +40,13 @@ public class PieceTaker : MonoBehaviour
     [PunRPC]
     public void TakePiece(int pieceN)
     {
-        GameObject piece = pieceHolder.transform.GetChild(pieceN).gameObject;
+        piece = pieceHolder.transform.GetChild(pieceN).gameObject;
 
         Debug.Log($"PieceTaker: IsPieceTaken is false, so setting piece to {piece.name}");
 
         if (piece.CompareTag("Piece"))
         {
             Debug.Log($"PieceTaker: Piece is set to {piece.name}");
-
             piece.transform.SetParent(transform);
             piece.transform.localPosition = Vector3.up * 0.5f;
             piece.transform.localRotation = Quaternion.identity;
