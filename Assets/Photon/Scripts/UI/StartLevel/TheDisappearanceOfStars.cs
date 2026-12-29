@@ -23,7 +23,7 @@ namespace TransportPuzzle.Samples.Runtime.StarDisappearTimings
 
         [Header("Settings")]
         [Tooltip("Скорость мигания")]
-        [SerializeField] private float blinkSpeed = 10f;
+        [SerializeField] private float blinkSpeed = 0.5f;
 
         #endregion
 
